@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>মাইন্ড ওয়েভ টেস্ট | চক্রধাম — কসমিক হিলিং স্টেশন</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+    .svg-frame svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-5 px-3 flex justify-center items-start">
+
+  <div class="w-full max-w-3xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+
+    <!-- Top Brand Header -->
+    <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white px-5 py-5 text-center">
+      <p class="text-xs sm:text-sm font-semibold text-amber-300 tracking-wide">
+        চক্রধাম — কসমিক হিলিং স্টেশন প্রেজেন্টস
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
+        মাইন্ড ওয়েভ টেস্ট
+      </h1>
+      <p class="text-xs text-slate-300 mt-1">
+        ১০টি মূল আবেগের ভারসাম্য ও মানসিক তরঙ্গ বিশ্লেষণ
+      </p>
+    </header>
+
+    <main class="p-5 sm:p-8">
+
+      <!-- ==================== VIEW 1: HOME MENU (4 INDEPENDENT LEVELS) ==================== -->
+      <section id="view-home">
+        <div class="text-center mb-6">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">যেকোনো একটি টেস্ট লেভেল নির্বাচন করুন</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            প্রতিটি লেভেল স্বতন্ত্র। আপনি আগে-পরে যখন খুশি যেকোনো টেস্ট দিতে পারবেন। প্রতিটি প্রশ্নের জন্য সময় <strong>১ মিনিট</strong>।
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Level 1 Card -->
+          <div onclick="openAuthModal(1)" class="group cursor-pointer bg-slate-50 hover:bg-blue-50/70 border border-slate-200 hover:border-blue-400 rounded-2xl p-5 transition shadow-sm">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full">লেভেল ১</span>
+              <span class="text-xs font-semibold text-slate-500">১০টি প্রশ্ন + গল্প</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-700">গল্পের আয়না</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              "অনীকের সন্ধ্যা" গল্পটি পড়ে বা অডিওতে শুনে গল্প-কেন্দ্রিক ১০টি প্রশ্নের মাধ্যমে আবেগ যাচাই।
+            </p>
+          </div>
+
+          <!-- Level 2 Card -->
+          <div onclick="openAuthModal(2)" class="group cursor-pointer bg-slate-50 hover:bg-indigo-50/70 border border-slate-200 hover:border-indigo-400 rounded-2xl p-5 transition shadow-sm">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full">লেভেল ২</span>
+              <span class="text-xs font-semibold text-slate-500">২০টি প্রশ্ন</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-700">মনের গভীরতা</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              ২০টি ঘুরিয়ে করা কৌশলমূলক ও পরিস্থিতিভিত্তিক প্রশ্নের মাধ্যমে ১০টি আবেগের গভীর বিশ্লেষণ।
+            </p>
+          </div>
+
+          <!-- Level 3 Card -->
+          <div onclick="openAuthModal(3)" class="group cursor-pointer bg-slate-50 hover:bg-emerald-50/70 border border-slate-200 hover:border-emerald-400 rounded-2xl p-5 transition shadow-sm">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">লেভেল ৩</span>
+              <span class="text-xs font-semibold text-slate-500">১০টি প্রশ্ন</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-emerald-700">বাস্তব প্রতিক্রিয়া</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              দৈনন্দিন জীবনের ১০টি বাস্তব ঘটনায় আপনার তাৎক্ষণিক অনুভূতি ও প্রতিক্রিয়া যাচাই।
+            </p>
+          </div>
+
+          <!-- Level 4 Card -->
+          <div onclick="openAuthModal(4)" class="group cursor-pointer bg-slate-50 hover:bg-amber-50/70 border border-slate-200 hover:border-amber-400 rounded-2xl p-5 transition shadow-sm">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">লেভেল ৪</span>
+              <span class="text-xs font-semibold text-slate-500">১০টি ছবি</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-700">দৃশ্যপট ও অনুভূতি</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              ১০টি প্রতীকী ছবি (SVG আর্ট) দেখে আপনার প্রথম অবচেতন অনুভূতির মাধ্যমে আবেগ নির্ণয়।
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: USER NAME & PASSCODE ==================== -->
+      <section id="view-auth" class="hidden max-w-md mx-auto">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <span id="auth-level-badge" class="inline-block text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full mb-2"></span>
+          <h2 id="auth-level-title" class="text-xl font-bold text-slate-900 mb-1"></h2>
+          <p class="text-xs sm:text-sm text-slate-600 mb-5">
+            টেস্ট শুরু করার আগে আপনার নাম ও নিজের পছন্দের একটি পাসকোড দিন। ফলাফলে এটি যুক্ত থাকবে।
+          </p>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">আপনার নাম *</label>
+              <input id="input-name" type="text" placeholder="যেমন: অনীক সেন" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-500 text-sm">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">পাসকোড (আপনার নিজের দেওয়া কোড) *</label>
+              <input id="input-passcode" type="text" placeholder="যেমন: 1089 বা CH-25" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-500 text-sm">
+            </div>
+            <p id="auth-error" class="text-xs text-red-600 font-semibold hidden">অনুগ্রহ করে নাম এবং পাসকোড দুটোই লিখুন।</p>
+          </div>
+
+          <div class="flex gap-3 mt-6">
+            <button onclick="showView('home')" class="w-1/3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm">
+              ফিরে যান
+            </button>
+            <button onclick="proceedFromAuth()" class="w-2/3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm">
+              শুরু করুন →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: LEVEL 1 STORY SCREEN ==================== -->
+      <section id="view-story" class="hidden">
+        <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-5 mb-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+            <h2 class="text-lg sm:text-xl font-bold text-blue-950">গল্প: অনীকের সন্ধ্যা</h2>
+            <div class="flex gap-2">
+              <button id="play-story-btn" onclick="speakStory()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg">
+                🔊 গল্প শুনুন
+              </button>
+              <button id="stop-story-btn" onclick="stopTTS()" class="hidden bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg">
+                ⏹ থামুন
+              </button>
+            </div>
+          </div>
+          <p id="tts-status" class="text-xs text-blue-700 font-semibold mb-2"></p>
+          <div id="story-text" class="text-sm sm:text-base text-slate-700 space-y-3 leading-relaxed">
+            <p>অনীক আর সৌম্য একসাথে একটি ছোট প্রকাশনা সংস্থায় কাজ শুরু করেছিল। শুরুর দিনগুলোতে অনীকের কাজের অভিজ্ঞতা ছিল কম, তখন সৌম্যই রাত জেগে তাকে কাজ শিখিয়ে দিয়েছিল। পাঁচ বছর পর অফিসে একটি বড় প্রকল্পের দায়িত্ব নেওয়ার সুযোগ এলো। অনীক বাস্তব পরিকল্পনা না করেই ভাবতে লাগল—এই প্রকল্পটা পেলে তার বেতন দ্বিগুণ হবে, রাতারাতি বড় ফ্ল্যাট আর গাড়ি কিনে ফেলবে।</p>
+            <p>দায়িত্ব নেওয়ার দিন অনীকের ভেতরটা কেমন যেন কেঁপে উঠল। তার মনে হলো, "যদি কাজটা ঠিকমতো না করতে পারি? যদি বসের কাছে ছোট হয়ে যাই?"—এই ভয়ে সে পিছিয়ে এলো। সুযোগটা তখন সৌম্য নিল এবং নিজের পরিশ্রমে প্রকল্পটি সফল করল।</p>
+            <p>অফিসে সৌম্যর প্রশংসা শুনে অনীকের বুকের ভেতরটা জ্বলে উঠল। সে ভুলে গেল সৌম্য একসময় তাকে কতটা সাহায্য করেছিল। এরপর থেকে অনীক অফিসের সবার সাথে কথা বলা কমিয়ে দিল। তার মনে হতে লাগল, সবাই আড়ালে তাকে নিয়ে হাসাহাসি করছে। অফিসের পরিবেশ ও সহকর্মীদের প্রতি তার তীব্র বিতৃষ্ণা তৈরি হলো। আজ সন্ধ্যায় একা বসে অনীক ভাবছে—তার কপালটাই খারাপ, এই জীবনে আর কিছু ভালো হবে না।</p>
+          </div>
+        </div>
+        <div class="text-center">
+          <button onclick="startQuizNow()" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl shadow-md">
+            গল্প পড়া শেষ, ১০টি প্রশ্ন শুরু করুন →
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: QUIZ SCREEN (WITH 60s TIMER) ==================== -->
+      <section id="view-quiz" class="hidden">
+        <!-- Top Info & Timer -->
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <div>
+            <span id="quiz-level-name" class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full"></span>
+            <span id="quiz-counter" class="text-xs sm:text-sm font-bold text-slate-600 ml-2"></span>
+          </div>
+          <div id="timer-box" class="flex items-center gap-1.5 bg-red-50 border border-red-200 text-red-700 px-3 py-1 rounded-full text-sm font-extrabold">
+            <span>⏱</span>
+            <span id="timer-display">৬০ সেকেন্ড</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-5">
+          <div id="quiz-progress" class="bg-blue-600 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Optional SVG Container (For Level 4) -->
+        <div id="svg-container" class="hidden svg-frame bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 flex justify-center items-center"></div>
+
+        <!-- Question -->
+        <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 mb-5 leading-snug"></h3>
+
+        <!-- Options -->
+        <div id="quiz-options" class="space-y-3 mb-6"></div>
+
+        <!-- Next Button Only (No Skip) -->
+        <div class="flex justify-end">
+          <button id="quiz-next-btn" onclick="submitAnswer()" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-xl transition">
+            পরবর্তী প্রশ্ন →
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: RESULT DASHBOARD ==================== -->
+      <section id="view-result" class="hidden">
+        <!-- Certificate / User Info Card -->
+        <div class="bg-slate-900 text-white rounded-2xl p-5 mb-5">
+          <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-700 pb-3 mb-3">
+            <div>
+              <p class="text-xs text-amber-300 font-semibold">চক্রধাম — কসমিক হিলিং স্টেশন</p>
+              <h2 id="res-level-title" class="text-lg font-bold"></h2>
+            </div>
+            <span id="res-timestamp" class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div><span class="text-slate-400">নাম:</span> <strong id="res-name" class="text-white"></strong></div>
+            <div><span class="text-slate-400">পাসকোড:</span> <strong id="res-passcode" class="text-amber-300"></strong></div>
+          </div>
+        </div>
+
+        <!-- Overall Score -->
+        <div class="bg-gradient-to-br from-blue-50 to-emerald-50 border border-blue-200 rounded-2xl p-6 text-center mb-6">
+          <p class="text-xs sm:text-sm font-semibold text-slate-600">সামগ্রিক ইতিবাচক ভারসাম্য</p>
+          <div id="res-percent" class="text-5xl font-extrabold text-blue-700 my-1">0%</div>
+          <p id="res-status" class="text-sm sm:text-base font-bold text-slate-900 mt-1"></p>
+          <p id="res-timeout-note" class="text-xs text-red-600 font-semibold mt-2 hidden"></p>
+          <div class="mt-4 flex justify-center gap-2">
+            <button onclick="speakResult()" class="text-xs bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold">🔊 ফলাফল শুনুন</button>
+            <button onclick="stopTTS()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-800 px-4 py-2 rounded-lg font-semibold">⏹ থামুন</button>
+          </div>
+        </div>
+
+        <!-- Strengths & Focus -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+            <h3 class="font-bold text-emerald-900 text-sm mb-2">সেরা ২টি ইতিবাচক শক্তি</h3>
+            <ul id="res-strengths" class="text-xs sm:text-sm text-emerald-800 space-y-1 list-disc pl-5"></ul>
+          </div>
+          <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+            <h3 class="font-bold text-red-900 text-sm mb-2">যে ২টি আবেগে যত্ন প্রয়োজন</h3>
+            <ul id="res-focus" class="text-xs sm:text-sm text-red-800 space-y-1 list-disc pl-5"></ul>
+          </div>
+        </div>
+
+        <!-- Detailed 10 Emotions -->
+        <h3 class="font-bold text-slate-900 text-base mb-3">১০টি আবেগের বিস্তারিত বিশ্লেষণ:</h3>
+        <div id="res-details" class="space-y-3 mb-6"></div>
+
+        <!-- Actions: Copy, WhatsApp, Home -->
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="copyResultText()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-5 py-2.5 rounded-xl text-sm">
+            📋 ফলাফল কপি করুন
+          </button>
+          <button onclick="shareWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm">
+            💬 WhatsApp শেয়ার
+          </button>
+          <button onclick="showView('home')" class="bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold px-5 py-2.5 rounded-xl text-sm">
+            🏠 মূল মেনুতে যান
+          </button>
+        </div>
+        <p id="copy-toast" class="text-center text-emerald-600 font-semibold text-sm mt-3 min-h-[20px]"></p>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // ==================== 10 EMOTIONS ====================
+    const emotions = [
+      { id: 1, pos: "আধ্যাত্মিক জ্ঞান (Wisdom)", neg: "অজ্ঞান (Ignorance)", advice: "অন্যকে বা ভাগ্যকে দোষ না দিয়ে প্রতিটি ঘটনা থেকে শিক্ষা নেওয়ার চেষ্টা করুন।" },
+      { id: 2, pos: "সন্তুষ্টি ও শান্তি (Contentment)", neg: "কামনা, অশান্তি (Craving)", advice: "বর্তমানের প্রাপ্তিগুলো উপভোগ করুন; মনের অস্থিরতা কমে শান্তি বাড়বে।" },
+      { id: 3, pos: "ভক্তি ও প্রেম (Love)", neg: "হিংসা ও রাগ (Envy & Anger)", advice: "অন্যের সাফল্যে খুশি হতে শিখুন এবং রাগ এলে অন্তত ১০ সেকেন্ড চুপ থাকুন।" },
+      { id: 4, pos: "কৃতজ্ঞতা, দায়িত্বপালন (Gratitude)", neg: "অকৃতজ্ঞতা (Ingratitude)", advice: "যাঁরা পাশে থাকেন তাঁদের ছোট সাহায্যও মনে রাখুন ও কৃতজ্ঞতা জানান।" },
+      { id: 5, pos: "গর্ব বা স্বাভিমান (Self-respect)", neg: "লজ্জা (Shame)", advice: "ভুল করা স্বাভাবিক; লোকলজ্জার ভয়ে গুটিয়ে না গিয়ে আত্মসম্মান বজায় রাখুন।" },
+      { id: 6, pos: "সাহস ও ভয়মুক্তি (Courage)", neg: "ভয় (Fear)", advice: "বড় চ্যালেঞ্জকে ছোট ধাপে ভাগ করুন; প্রথম পদক্ষেপেই ভয় অর্ধেক কমে যায়।" },
+      { id: 7, pos: "আগ্রহ ও আকর্ষণ (Interest)", neg: "অনীহা, ঘৃণা (Apathy & Hatred)", advice: "প্রতিদিন অন্তত ১৫ মিনিট এমন কিছু করুন যা আপনার সত্যিই ভালো লাগে।" },
+      { id: 8, pos: "বাস্তবতা, ভ্রান্তিমুক্ত (Realism)", neg: "বিভ্রান্তি (Confusion)", advice: "কল্পনার বদলে বাস্তব তথ্য ও পরিকল্পনা যাচাই করে সিদ্ধান্ত নিন।" },
+      { id: 9, pos: "উৎসাহ, আশাবাদী (Optimism)", neg: "নিরাশা, অবসাদ (Despair)", advice: "ছোট লক্ষ্য পূরণ করে নিজেকে বাহবা দিন; ভবিষ্যতের প্রতি আশা বাড়বে।" },
+      { id: 10, pos: "সুখ, স্বাচ্ছন্দ্য (Happiness)", neg: "দুঃখ, অস্বস্তি (Sadness)", advice: "একা সময়ে গভীর শ্বাস-প্রশ্বাস, হাঁটাহাঁটি বা প্রিয়জনের সাথে কথা বলুন।" }
+    ];
+
+    // ==================== LEVEL 1: STORY QUESTIONS (10) ====================
+    const level1Questions = [
+      { emoId: 1, text: "গল্পে অনীকের আজকের এই অবস্থার জন্য আসল দায়ী কে বলে আপনার মনে হয়?", options: [
+        { text: "অনীকের নিজের দৃষ্টিভঙ্গি ও প্রস্তুতির অভাব।", score: 4 },
+        { text: "আংশিক অনীকের ভুল, আংশিক পরিস্থিতির চাপ।", score: 3 },
+        { text: "সৌম্য সুযোগটা নিয়ে নিয়েছে বলেই এমন হলো।", score: 2 },
+        { text: "অনীকের কপালটাই খারাপ, ভাগ্যের ওপর কারো হাত নেই।", score: 1 }
+      ]},
+      { emoId: 2, text: "অনীক যদি প্রকল্পটি পেয়ে যেত ও অনেক টাকা রোজগার করত, তবে কি সে পুরোপুরি শান্তি পেত?", options: [
+        { text: "না, ভেতরে সন্তুষ্টি না থাকলে শুধু টাকায় শান্তি আসে না।", score: 4 },
+        { text: "কিছুদিন ভালো লাগত, তবে পরে আবার নতুন চাহিদা তৈরি হতো।", score: 3 },
+        { text: "অনেকটাই শান্তি পেত, কারণ টাকাই আজকাল বড় বিষয়।", score: 2 },
+        { text: "অবশ্যই পেত, গাড়ি-বাড়ি হলেই মানুষ সুখী হয়।", score: 1 }
+      ]},
+      { emoId: 3, text: "সৌম্যর সাফল্য দেখে অনীকের যে জ্বালা বা রাগ হলো, আপনি অনীকের জায়গায় থাকলে কী করতেন?", options: [
+        { text: "বন্ধুর সাফল্যে মন থেকে খুশি হয়ে তাকে অভিনন্দন জানাতাম।", score: 4 },
+        { text: "নিজের জন্য একটু খারাপ লাগলেও সৌম্যর প্রতি রাগ করতাম না।", score: 3 },
+        { text: "বাইরে কিছু না বললেও ভেতরে ভেতরে একটু হিংসা হতো।", score: 2 },
+        { text: "অনীকের মতোই প্রচণ্ড রাগ ও জ্বালা হতো।", score: 1 }
+      ]},
+      { emoId: 4, text: "সৌম্য যে আগে রাত জেগে অনীককে কাজ শিখিয়েছিল, বর্তমান পরিস্থিতিতে অনীকের কি তা মনে রাখা উচিত ছিল?", options: [
+        { text: "অবশ্যই, পুরনো উপকার ও কৃতজ্ঞতা কখনো ভোলা উচিত নয়।", score: 4 },
+        { text: "মনে রাখা ভালো, তবে প্রতিযোগিতার সময় একটু কঠিন হয়।", score: 3 },
+        { text: "ওটা তখনকার ব্যাপার, এখন অফিসে সবাই নিজেরটা দেখে।", score: 2 },
+        { text: "না, সৌম্য নিজের স্বার্থেই এখন এগিয়ে গেছে।", score: 1 }
+      ]},
+      { emoId: 5, text: "অনীকের মনে হচ্ছে সবাই তাকে নিয়ে হাসছে, তাই সে সবার থেকে দূরে সরে যাচ্ছে—আপনার মতামত কী?", options: [
+        { text: "এটা ভুল; স্বাভিমান বজায় রেখে সবার সাথে স্বাভাবিক মেশা উচিত।", score: 4 },
+        { text: "একটু অস্বস্তি লাগা স্বাভাবিক, তবে ধীরে ধীরে বেরিয়ে আসা উচিত।", score: 3 },
+        { text: "লোকে কী ভাববে সেই লজ্জায় একটু দূরে থাকাই ভালো।", score: 2 },
+        { text: "অনীক ঠিকই করেছে, অপমানের চেয়ে গুটিয়ে থাকা নিরাপদ।", score: 1 }
+      ]},
+      { emoId: 6, text: "প্রকল্পের দায়িত্ব নেওয়ার সময় অনীক যদি আপনার পরামর্শ চাইত, আপনি কী বলতেন?", options: [
+        { text: "ভয় না পেয়ে সাহস করে দায়িত্ব নাও, চেষ্টা করলে পারবে।", score: 4 },
+        { text: "ভালো করে প্রস্তুতি নিয়ে তারপর দায়িত্ব নিতে বলতাম।", score: 3 },
+        { text: "ঝুঁকি আছে, তাই খুব ভেবেচিন্তে না বলাই ভালো।", score: 2 },
+        { text: "ব্যর্থ হলে মানসম্মান যাবে, তাই পিছিয়ে আসাই বুদ্ধিমানের কাজ।", score: 1 }
+      ]},
+      { emoId: 7, text: "অফিসের সবার প্রতি অনীকের যে বিতৃষ্ণা তৈরি হলো, তা থেকে বেরোনোর উপায় কী?", options: [
+        { text: "নতুন আগ্রহ নিয়ে কাজে মন দেওয়া ও সবার সাথে আবার সম্পর্ক গড়া।", score: 4 },
+        { text: "কয়েকদিন ছুটি নিয়ে মনটা হালকা করে কাজে ফেরা।", score: 3 },
+        { text: "কারো সাথে না মিশে শুধু নিজের কাজটুকু করে চলে আসা।", score: 2 },
+        { text: "ওই অসহ্য পরিবেশ ও মানুষগুলোর সাথে আর কাজ না করে চাকরি ছাড়া।", score: 1 }
+      ]},
+      { emoId: 8, text: "কাজ শুরু করার আগেই অনীক যে ফ্ল্যাট-গাড়ির স্বপ্ন দেখছিল, বিষয়টিকে কীভাবে দেখেন?", options: [
+        { text: "এটা অবাস্তব কল্পনা; আগে বাস্তব পরিকল্পনা ও পরিশ্রম জরুরি ছিল।", score: 4 },
+        { text: "স্বপ্ন দেখা ভালো, তবে কাজের দিকেও নজর দেওয়া দরকার ছিল।", score: 3 },
+        { text: "বড় সুযোগ এলে অমন স্বপ্ন দেখাটা খুব স্বাভাবিক।", score: 2 },
+        { text: "বড় স্বপ্ন না দেখলে কাজ করার উৎসাহ পাওয়া যায় না।", score: 1 }
+      ]},
+      { emoId: 9, text: "গল্পের শেষটা নতুন করে লিখতে বললে, ১ বছর পর অনীককে আপনি কোথায় দেখতে চাইবেন?", options: [
+        { text: "ভুল থেকে শিখে নতুন উদ্যমে বড় কোনো সাফল্য অর্জন করেছে।", score: 4 },
+        { text: "আগের চেয়ে শান্ত ও স্থির হয়ে স্বাভাবিক কাজ চালিয়ে যাচ্ছে।", score: 3 },
+        { text: "একই অবস্থায় কোনোমতে দিন কাটাচ্ছে।", score: 2 },
+        { text: "হতাশায় ডুবে গিয়ে নিজের ক্যারিয়ার নষ্ট করে ফেলেছে।", score: 1 }
+      ]},
+      { emoId: 10, text: "সন্ধ্যায় একা বসে অনীকের বুকের ভারী ভাবটা কমাতে তার কী করা উচিত?", options: [
+        { text: "বাইরে হাঁটাহাঁটি করা, প্রিয়জনের সাথে কথা বলা ও মন হালকা করা।", score: 4 },
+        { text: "শান্ত হয়ে একটু গান শোনা বা বিশ্রাম নেওয়া।", score: 3 },
+        { text: "নিজের কষ্টটা একা একাই সহ্য করা।", score: 2 },
+        { text: "কিছুই করার নেই, এমন দুঃখ সহজে কাটে না।", score: 1 }
+      ]}
+    ];
+
+    // ==================== LEVEL 2: 20 INDIRECT QUESTIONS ====================
+    const level2Questions = [
+      { emoId: 1, text: "পছন্দের একটি পরিকল্পনা ভেস্তে গেলে সেদিন রাতে মাথায় কোন চিন্তাটি বেশি ঘোরে?", options: [
+        { text: "কোথায় ঘাটতি ছিল তা খুঁজে বের করে পরের বারের জন্য তৈরি হই।", score: 4 },
+        { text: "মন খারাপ হলেও কয়েকদিন পর ভুলটা বুঝতে পারি।", score: 3 },
+        { text: "মনে হয় সময়টা অনুকূলে ছিল না বা কপালটাই খারাপ।", score: 2 },
+        { text: "অন্যদের অসহযোগিতার জন্যই এমন হলো ভেবে ক্ষোভ জমে।", score: 1 }
+      ]},
+      { emoId: 1, text: "কেউ আপনার প্রিয় বিশ্বাসের বিপক্ষে যুক্তি দিলে কীভাবে নেন?", options: [
+        { text: "শান্তভাবে শুনি; সত্যতা থাকলে নিজের ধারণা বদলাতে রাজি থাকি।", score: 4 },
+        { text: "প্রথমে অবাক হই, পরে নিরিবিলিতে বিষয়টি ভাবি।", score: 3 },
+        { text: "মনে মনে ভাবি—ও আসলে কিছুই বোঝে না।", score: 2 },
+        { text: "বিরক্ত হই এবং নিজের মতটাই ঠিক প্রমাণ করতে চাই।", score: 1 }
+      ]},
+      { emoId: 2, text: "অনেক দিনের শখের জিনিস কেনার এক সপ্তাহ পর অনুভূতি কেমন থাকে?", options: [
+        { text: "ব্যবহার করে বেশ তৃপ্তি ও শান্তি পাই।", score: 4 },
+        { text: "ভালো লাগে, তবে ধীরে ধীরে স্বাভাবিক হয়ে যায়।", score: 3 },
+        { text: "মনে হয় এর চেয়ে আরও দামি মডেল নিলে ভালো হতো।", score: 2 },
+        { text: "খুশি দ্রুত চলে যায়, নতুন কিছুর জন্য মন অস্থির হয়।", score: 1 }
+      ]},
+      { emoId: 2, text: "ছুটির দিনে কোনো কাজ ও ফোন ছাড়া একা বসে থাকলে কেমন লাগে?", options: [
+        { text: "খুব শান্তি লাগে, নিজের সাথে সময় কাটাতে ভালো লাগে।", score: 4 },
+        { text: "কিছুক্ষণ ভালো লাগে, তারপর একটু একঘেয়েমি আসে।", score: 3 },
+        { text: "অস্থির লাগে, মনে হয় সময় নষ্ট হচ্ছে।", score: 2 },
+        { text: "এক মুহূর্তও চুপচাপ বসতে পারি না, ভেতরে ছটফটানি হয়।", score: 1 }
+      ]},
+      { emoId: 3, text: "সমবয়সী বন্ধু হঠাৎ বড় সাফল্য পেলে প্রথম ৩ সেকেন্ডে মনের ভেতর কী হয়?", options: [
+        { text: "মন থেকে আনন্দ হয় এবং অভিনন্দন জানাতে ইচ্ছে করে।", score: 4 },
+        { text: "খুশি হই, তবে নিজের অবস্থা নিয়ে একটু চিন্তাও হয়।", score: 3 },
+        { text: "বাইরে হাসলেও ভেতরে তুলনা বা খটকা লাগে।", score: 2 },
+        { text: "বুকের ভেতর জ্বালা হয়, মনে হয় ও এতটা যোগ্য নয়।", score: 1 }
+      ]},
+      { emoId: 3, text: "লাইনে দাঁড়িয়ে কেউ অকারণে রূঢ় আচরণ করলে আপনার প্রতিক্রিয়া কী?", options: [
+        { text: "ভাবি মানুষটি হয়তো চাপে আছে, শান্তভাবে এড়িয়ে যাই।", score: 4 },
+        { text: "বিরক্ত লাগলেও নিজেকে সামলে ভদ্রভাবে কথা বলি।", score: 3 },
+        { text: "মেজাজ গরম হয়ে যায় এবং পাল্টা কড়া কথা শোনাই।", score: 2 },
+        { text: "প্রচণ্ড রাগ হয় এবং পুরো দিনটাই সেই রাগে নষ্ট হয়।", score: 1 }
+      ]},
+      { emoId: 4, text: "বড় সাফল্য পাওয়ার পর প্রথম কাকে ধন্যবাদ দিতে ইচ্ছে করে?", options: [
+        { text: "যাঁরা ছোট-বড় যেকোনোভাবে পাশে ছিলেন, তাঁদের সবার কথা মনে পড়ে।", score: 4 },
+        { text: "পরিবারের দু-একজন কাছের মানুষের কথা মনে পড়ে।", score: 3 },
+        { text: "মনে হয় মূল খাটুনি আমারই, অন্যরা শুধু পাশে ছিল।", score: 2 },
+        { text: "কাউকে ধন্যবাদ দেওয়ার কথা মাথায় আসে না।", score: 1 }
+      ]},
+      { emoId: 4, text: "একসময় খুব সাহায্য করেছিল এমন কারো সাথে মতবিরোধ হলে কী করেন?", options: [
+        { text: "তার আগের উপকারের কথা মনে রেখে শ্রদ্ধা বজায় রাখি।", score: 4 },
+        { text: "কথা কম বললেও তার সম্পর্কে খারাপ কিছু বলি না।", score: 3 },
+        { text: "বর্তমানের ঝগড়ায় আগের সব ভালো কথা ভুলে যাই।", score: 2 },
+        { text: "সম্পর্ক ছিন্ন করে তার দোষ অন্যদের কাছে বলে বেড়াই।", score: 1 }
+      ]},
+      { emoId: 5, text: "সবার সামনে কথা বলতে গিয়ে হঠাৎ ভুল তথ্য বলে ফেললে কী করবেন?", options: [
+        { text: "হাসিমুখে ভুলটা শুধরে স্বাভাবিকভাবে কথা চালিয়ে যাব।", score: 4 },
+        { text: "একটু অপ্রস্তুত লাগবে, তবে দ্রুত সামলে নেব।", score: 3 },
+        { text: "অনেকক্ষণ ভাবব—সবাই নিশ্চয়ই আমাকে বোকা ভাবছে।", score: 2 },
+        { text: "লজ্জায় চুপ হয়ে যাব ও সবার সামনে কথা বলা কমিয়ে দেব।", score: 1 }
+      ]},
+      { emoId: 5, text: "পুরনো ব্যর্থতার কথা মনে পড়লে নিজের প্রতি কেমন মনোভাব হয়?", options: [
+        { text: "ওটা অভিজ্ঞতার অংশ—নিজের প্রতি সম্মান অটুট থাকে।", score: 4 },
+        { text: "একটু খারাপ লাগে, তবে বর্তমানের দিকে মন দিই।", score: 3 },
+        { text: "নিজেকে বেশ ছোট ও অযোগ্য মনে হতে থাকে।", score: 2 },
+        { text: "লজ্জায় কুঁকড়ে যাই, নিজেকে লুকিয়ে রাখতে ইচ্ছে করে।", score: 1 }
+      ]},
+      { emoId: 6, text: "নতুন অচেনা কাজের সুযোগ এলো, সফলতার সম্ভাবনা ৫০-৫০। কী করবেন?", options: [
+        { text: "ঝুঁকি বুঝে প্রস্তুতি নেব এবং সাহস করে চেষ্টা করব।", score: 4 },
+        { text: "ভয় লাগলেও কাছের কারো পরামর্শ নিয়ে এগোব।", score: 3 },
+        { text: "যদি হেরে যাই—এই ভেবে সিদ্ধান্ত নিতে দেরি করব।", score: 2 },
+        { text: "নিরাপদ থাকাই ভালো ভেবে সুযোগটা ছেড়ে দেব।", score: 1 }
+      ]},
+      { emoId: 6, text: "ভবিষ্যতের অনিশ্চয়তা নিয়ে ভাবলে আপনার কী হয়?", options: [
+        { text: "সতর্ক থাকি, কিন্তু অকারণ দুশ্চিন্তায় বর্তমান নষ্ট করি না।", score: 4 },
+        { text: "মাঝে মাঝে চিন্তা হয়, তবে নিজেকে বোঝাতে পারি।", score: 3 },
+        { text: "প্রায়ই খারাপ কিছু ঘটবে ভেবে বুক ধড়ফড় করে।", score: 2 },
+        { text: "অজানা ভয়ে সবসময় অস্থির ও আতঙ্কিত থাকি।", score: 1 }
+      ]},
+      { emoId: 7, text: "সকালে ঘুম থেকে ওঠার পর দিনটি শুরু করার ব্যাপারে অনুভূতি কেমন?", options: [
+        { text: "নতুন দিন ও কাজের প্রতি বেশ আগ্রহ ও প্রাণশক্তি থাকে।", score: 4 },
+        { text: "সাধারণ লাগে, কাজ শুরু করলে ধীরে ধীরে মন বসে।", score: 3 },
+        { text: "বিছানা ছাড়তে ইচ্ছে করে না, সব কাজেই অনীহা লাগে।", score: 2 },
+        { text: "সবকিছু অসহ্য ও অর্থহীন মনে হয়।", score: 1 }
+      ]},
+      { emoId: 7, text: "চারপাশের মানুষ ও সমাজ নিয়ে আপনার সাধারণ ধারণা কী?", options: [
+        { text: "ভালো-মন্দ মিলিয়েই মানুষ; মানুষের সাথে মিশতে ভালো লাগে।", score: 4 },
+        { text: "কিছু মানুষ বিরক্তিকর হলেও অনেকের সাথেই ভালো সম্পর্ক।", score: 3 },
+        { text: "বেশিরভাগ মানুষই স্বার্থপর—তাই সবার থেকে দূরে থাকি।", score: 2 },
+        { text: "মানুষের প্রতি তীব্র ঘৃণা ও বিতৃষ্ণা কাজ করে।", score: 1 }
+      ]},
+      { emoId: 8, text: "কেউ অল্প সময়ে বড় লাভের লোভ দেখাল। কীভাবে যাচাই করবেন?", options: [
+        { text: "বাস্তব তথ্য, যুক্তি ও ঝুঁকি ঠান্ডা মাথায় যাচাই করব।", score: 4 },
+        { text: "আগ্রহ লাগলেও অভিজ্ঞ কারো সাথে কথা বলে সিদ্ধান্ত নেব।", score: 3 },
+        { text: "খুব উত্তেজিত হয়ে কল্পনার জগতে হারিয়ে যাব।", score: 2 },
+        { text: "বাস্তবতা না ভেবেই আবেগের বশে সিদ্ধান্ত নিয়ে ফেলি।", score: 1 }
+      ]},
+      { emoId: 8, text: "গুরুত্বপূর্ণ সিদ্ধান্ত নেওয়ার সময় আপনার মনের অবস্থা কেমন থাকে?", options: [
+        { text: "লক্ষ্য স্পষ্ট থাকে, তাই যুক্তিসঙ্গতভাবে এগোতে পারি।", score: 4 },
+        { text: "একটু দ্বিধা থাকলেও শেষ পর্যন্ত সঠিক পথ বেছে নিই।", score: 3 },
+        { text: "একবার এটা, একবার ওটা ভেবে দীর্ঘদিন বিভ্রান্ত থাকি।", score: 2 },
+        { text: "বাস্তব পরিস্থিতির সাথে তাল মেলাতে পারি না।", score: 1 }
+      ]},
+      { emoId: 9, text: "পরপর দু-তিনটি কাজে ব্যর্থ হলে নিজেকে কী বলেন?", options: [
+        { text: "এখনও পথ শেষ হয়নি, নতুন কৌশলে আবার চেষ্টা করব।", score: 4 },
+        { text: "কষ্ট লাগে, তবে বিশ্রাম নিয়ে আবার শুরু করি।", score: 3 },
+        { text: "মনে হয় আমার দ্বারা আর বড় কিছু সম্ভব নয়।", score: 2 },
+        { text: "পুরোপুরি ভেঙে পড়ি এবং হাল ছেড়ে দিই।", score: 1 }
+      ]},
+      { emoId: 9, text: "আগামী ২ বছর পরের নিজের জীবন কল্পনা করলে কেমন ছবি ভেসে ওঠে?", options: [
+        { text: "উজ্জ্বল, সমৃদ্ধ এবং আরও ভালো একটি জীবনের ছবি।", score: 4 },
+        { text: "মোটামুটি ভালোই থাকবে বলে আশা করি।", score: 3 },
+        { text: "তেমন কোনো পরিবর্তন হবে না, একই রকম একঘেয়ে থাকবে।", score: 2 },
+        { text: "কোনো আশাই দেখি না, ভবিষ্যৎ অন্ধকার মনে হয়।", score: 1 }
+      ]},
+      { emoId: 10, text: "কোনো কারণ ছাড়াই সাধারণ বিকেলে একা বসে থাকলে কেমন লাগে?", options: [
+        { text: "মনের ভেতর হালকা ও প্রশান্তি অনুভব করি।", score: 4 },
+        { text: "স্বাভাবিক লাগে, তেমন কষ্ট বা উচ্ছ্বাস থাকে না।", score: 3 },
+        { text: "হঠাৎ মনটা ভারী হয়ে যায় বা অকারণ অস্বস্তি লাগে।", score: 2 },
+        { text: "ভেতরে তীব্র শূন্যতা ও চাপা দুঃখ অনুভব করি।", score: 1 }
+      ]},
+      { emoId: 10, text: "ছোটখাটো আনন্দের মুহূর্ত (যেমন এক কাপ চা, সুন্দর আবহাওয়া) কতটা স্পর্শ করে?", options: [
+        { text: "খুব আনন্দ দেয়, ছোট জিনিসেই মন ভালো হয়ে যায়।", score: 4 },
+        { text: "ভালো লাগে, তবে ব্যস্ততায় সবসময় খেয়াল করা হয় না।", score: 3 },
+        { text: "আজকাল এসব ছোট আনন্দে তেমন অনুভূতি হয় না।", score: 2 },
+        { text: "কোনো কিছুতেই আর আনন্দ পাই না, মনমরা লাগে।", score: 1 }
+      ]}
+    ];
+
+    // ==================== LEVEL 3: 10 REAL-LIFE REACTIONS ====================
+    const level3Questions = [
+      { emoId: 7, text: "রাস্তায় হাঁটার সময় হঠাৎ পাশে পড়ে থাকা নোংরা ময়লা-আবর্জনা দেখলে আপনার প্রথম অনুভূতি কী হয়?", options: [
+        { text: "সচেতনতা বাড়ানো দরকার ভাবি, কিন্তু মন বিষিয়ে তুলি না।", score: 4 },
+        { text: "একটু খারাপ লাগে, তবে ওটা নিয়ে বেশিক্ষণ ভাবি না।", score: 3 },
+        { text: "বিরক্তি লাগে এবং এলাকার মানুষদের ওপর রাগ হয়।", score: 2 },
+        { text: "তীব্র ঘৃণা লাগে ও পুরো মেজাজটাই বিগড়ে যায়।", score: 1 }
+      ]},
+      { emoId: 3, text: "রাস্তায় দীর্ঘ ট্রাফিক জ্যামে আটকে আছেন, পেছনের গাড়ি অকারণে ক্রমাগত হর্ন দিচ্ছে—আপনার কী হয়?", options: [
+        { text: "নিজেকে শান্ত রাখি, ভাবি চিৎকার করে জ্যাম কমবে না।", score: 4 },
+        { text: "একটু বিরক্ত লাগলেও নিজেকে সামলে নিই।", score: 3 },
+        { text: "মেজাজ খিটখিটে হয়ে যায়, মনে হয় নেমে কথা শোনাই।", score: 2 },
+        { text: "প্রচণ্ড রাগ ও অস্থিরতায় মাথা গরম হয়ে যায়।", score: 1 }
+      ]},
+      { emoId: 2, text: "একটি শপিং মলে বা দোকানে গিয়ে খুব সুন্দর কিন্তু অপ্রয়োজনীয় একটি দামি জিনিস দেখলেন—কী মনে হয়?", options: [
+        { text: "জিনিসটা সুন্দর, তবে আমার প্রয়োজন নেই ভেবে শান্তভাবে চলে আসি।", score: 4 },
+        { text: "কিনতে ইচ্ছে করে, কিন্তু বাজেটের কথা ভেবে নিজেকে থামাই।", score: 3 },
+        { text: "না কিনতে পারলে মনটা অনেকক্ষণ খুঁতখুঁত করে।", score: 2 },
+        { text: "ওটা না পাওয়া পর্যন্ত ভেতরে প্রচণ্ড অশান্তি ও লোভ কাজ করে।", score: 1 }
+      ]},
+      { emoId: 4, text: "হঠাৎ বৃষ্টিতে একজন অচেনা মানুষ আপনাকে তার ছাতার নিচে একটু জায়গা দিল—আপনার অনুভূতি?", options: [
+        { text: "মনটা কৃতজ্ঞতায় ভরে ওঠে এবং হাসিমুখে ধন্যবাদ জানাই।", score: 4 },
+        { text: "ভালো লাগে, ভদ্রতার খাতিরে ধন্যবাদ দিই।", score: 3 },
+        { text: "তেমন কিছু মনে হয় না, এটা তো স্বাভাবিক সাহায্য।", score: 2 },
+        { text: "মনে হয় মানুষটার বোধহয় অন্য কোনো মতলব আছে।", score: 1 }
+      ]},
+      { emoId: 5, text: "রেস্তোরাঁয় সবার সামনে হঠাৎ আপনার হাত থেকে পানির গ্লাস পড়ে ভেঙে গেল—কী অনুভব করবেন?", options: [
+        { text: "দুঃখপ্রকাশ করে স্বাভাবিক থাকব, ভুল তো হতেই পারে।", score: 4 },
+        { text: "একটু অপ্রস্তুত লাগবে, তবে দ্রুত ভুলে যাব।", score: 3 },
+        { text: "খুব লজ্জা পাব, মনে হবে সবাই আমাকেই দেখছে।", score: 2 },
+        { text: "লজ্জায় কান লাল হয়ে যাবে ও দ্রুত জায়গাটা ছাড়তে চাইব।", score: 1 }
+      ]},
+      { emoId: 6, text: "রাত হয়ে গেছে, হঠাৎ বাড়ির বিদ্যুৎ চলে গেল এবং চারপাশ পুরো অন্ধকার—প্রথম প্রতিক্রিয়া?", options: [
+        { text: "শান্তভাবে ফোনের টর্চ বা মোমবাতি খুঁজে জ্বালাব।", score: 4 },
+        { text: "একটু চমকে উঠলেও দ্রুত স্বাভাবিক হয়ে যাব।", score: 3 },
+        { text: "অন্ধকারে কেমন যেন একটা অজানা ভয় ও অস্বস্তি লাগবে।", score: 2 },
+        { text: "বুক ধড়ফড় করবে ও প্রচণ্ড আতঙ্ক বোধ করব।", score: 1 }
+      ]},
+      { emoId: 1, text: "আপনি তাড়াহুড়োয় ভুল বাসে বা ট্রেনে উঠে পড়েছেন—বুঝতে পারার পর কী ভাববেন?", options: [
+        { text: "নিজের অসতর্কতা মেনে নিয়ে পরের স্টপেজে নেমে সঠিক পথ ধরব।", score: 4 },
+        { text: "একটু বিরক্ত লাগবে, তবে সমাধান খুঁজে নেব।", score: 3 },
+        { text: "কন্ডাক্টর বা আশপাশের মানুষকে দোষ দেব।", score: 2 },
+        { text: "মনে হবে আজ দিনটাই অপয়া, আমার সাথেই সব খারাপ ঘটে।", score: 1 }
+      ]},
+      { emoId: 8, text: "হোয়াটসঅ্যাপে একটি চমকপ্রদ কিন্তু অবিশ্বাস্য খবর এল (যেমন—ফ্রি উপহার)—আপনি কী করেন?", options: [
+        { text: "বাস্তবতা যাচাই করি; ভুয়া মনে হলে এড়িয়ে যাই।", score: 4 },
+        { text: "সন্দেহ হয়, তাই কাউকে জিজ্ঞেস করে নিই।", score: 3 },
+        { text: "সত্যি কি না বুঝতে না পেরে বিভ্রান্ত হয়ে পড়ি।", score: 2 },
+        { text: "সত্যি ভেবে উত্তেজিত হয়ে লিংকে ক্লিক বা শেয়ার করে দিই।", score: 1 }
+      ]},
+      { emoId: 9, text: "অনেক কষ্ট করে একটি চাকরির বা পরীক্ষার ইন্টারভিউ দিলেন, কিন্তু নির্বাচিত হলেন না—প্রতিক্রিয়া?", options: [
+        { text: "অভিজ্ঞতা হলো; আরও ভালো সুযোগ সামনে আছে ভেবে প্রস্তুতি নেব।", score: 4 },
+        { text: "কয়েকদিন মন খারাপ থাকবে, তারপর আবার চেষ্টা করব।", score: 3 },
+        { text: "মনে হবে আর চেষ্টা করে লাভ নেই।", score: 2 },
+        { text: "পুরোপুরি হতাশ হয়ে পড়ব ও নিজেকে ব্যর্থ ভাবব।", score: 1 }
+      ]},
+      { emoId: 10, text: "বাইরে সুন্দর রোদেলা সকাল, পাখি ডাকছে—জানালা দিয়ে তাকিয়ে আপনার কেমন লাগে?", options: [
+        { text: "মনটা আনন্দে ও প্রশান্তিতে ভরে ওঠে।", score: 4 },
+        { text: "ভালোই লাগে, তবে কাজের চাপে বেশিক্ষণ তাকানো হয় না।", score: 3 },
+        { text: "তেমন কোনো অনুভূতি হয় না, সব দিনই এক রকম।", score: 2 },
+        { text: "সুন্দর দিনেও মনের ভেতর একটা অকারণ দুঃখ বা ভারী ভাব থাকে।", score: 1 }
+      ]}
+    ];
+
+    // ==================== LEVEL 4: 10 VISUAL SVG QUESTIONS ====================
+    const level4Questions = [
+      {
+        emoId: 1,
+        svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" rx="12" fill="#0f172a"/><circle cx="130" cy="75" r="42" fill="none" stroke="#facc15" stroke-width="3"/><path d="M130 20 L130 40 M130 110 L130 130 M75 75 L95 75 M165 75 L185 75" stroke="#fde047" stroke-width="3" stroke-linecap="round"/><circle cx="130" cy="75" r="14" fill="#fef08a"/></svg>`,
+        text: "অন্ধকারের মাঝে এই উজ্জ্বল আলোর বৃত্তটি দেখে আপনার প্রথম অনুভূতি কী?",
+        options: [
+          { text: "স্পষ্টতা, জ্ঞান ও সঠিক পথের দিশা।", score: 4 },
+          { text: "এক ধরনের কৌতূহল ও ভালো লাগা।", score: 3 },
+          { text: "তেমন কোনো অর্থ খুঁজে পাচ্ছি না।", score: 2 },
+          { text: "চারপাশের অন্ধকারটাই বেশি চোখে পড়ছে।", score: 1 }
+        ]
+      },
+      {
+        emoId: 2,
+        svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" rx="12" fill="#ecfeff"/><path d="M0 105 Q65 95 130 105 T260 105 L260 150 L0 150 Z" fill="#38bdf8"/><path d="M130 98 C110 80 115 55 130 45 C145 55 150 80 130 98 Z" fill="#f472b6"/><path d="M130 98 C95 90 90 65 110 60 C115 75 120 88 130 98 Z" fill="#f9a8d4"/><path d="M130 98 C165 90 170 65 150 60 C145 75 140 88 130 98 Z" fill="#f9a8d4"/></svg>`,
+        text: "শান্ত জলের ওপর ভাসমান এই পদ্মফুলটি দেখে মনে কী আসছে?",
+        options: [
+          { text: "গভীর মানসিক শান্তি ও তৃপ্তি।", score: 4 },
+          { text: "সুন্দর ও স্নিগ্ধ লাগছে।", score: 3 },
+          { text: "মনে হচ্ছে এটা খুব সাধারণ, বিশেষ কিছু নয়।", score: 2 },
+          { text: "মনে হচ্ছে একা পড়ে আছে, কেমন যেন অস্থির লাগছে।", score: 1 }
+        ]
+      },
+      {
+        emoId: 3,
+        svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" rx="12" fill="#fff1f2"/><path d="M130 120 C130 120 70 85 70 52 C70 34 86 24 102 24 C114 24 124 32 130 42 C136 32 146 24 158 24 C174 24 190 34 190 52 C190 85 130 120 130 120 Z" fill="#e11d48"/></svg>`,
+        text: "এই উজ্জ্বল লাল হৃদয়ের প্রতীকটি দেখে প্রথম কোন অনুভূতি জাগছে?",
+        options: [
+          { text: "ভালোবাসা, মমতা ও সবার প্রতি শ্রদ্ধা।", score: 4 },
+          { text: "উষ্ণতা ও ইতিবাচক অনুভূতি।", score: 3 },
+          { text: "ভালোবাসায় কষ্ট ও অভিমান বেশি—এটাই মনে হচ্ছে।", score: 2 },
+          { text: "কোনো টান অনুভব করছি না, বরং রাগ বা বিরক্তি লাগছে।", score: 1 }
+        ]
+      },
+      {
+        emoId: 4,
+        svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" rx="12" fill="#f0fdf4"/><path d="M50 90 Q100 60 130 85" stroke="#15803d" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M210 90 Q160 60 130 85" stroke="#0d9488" stroke-width="10" stroke-linecap="round" fill="none"/><circle cx="130" cy="85" r="14" fill="#facc15"/></svg>`,
+        text: "দুটি হাত একসাথে মিলিত হওয়ার এই দৃশ্যটি আপনাকে কী বার্তা দিচ্ছে?",
+        options: [
+          { text: "কৃতজ্ঞতা, বিশ্বাস ও একে অপরের পাশে থাকা।", score: 4 },
+          { text: "বন্ধুত্ব ও সহযোগিতার সুন্দর ছবি।", score: 3 },
+          { text: "আজকাল এমন বিশ্বাসী মানুষ পাওয়া কঠিন।", score: 2 },
+          { text: "সবাই শুধু নিজের স্বার্থেই হাত মেলায়।", score: 1 }
+        ]
+      },
+      {
+        emoId: 5,
+        svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" rx="12" fill="#f8fafc"/><rect x="85" y="20" width="90" height="110" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/><path d="M105 20 L135 65 L115 95 L155 130" stroke="#475569" stroke-width="2.5" fill="none"/><path d="M135 65 L175 55" stroke="#475569" stroke-width="2" fill="none"/></svg>`,
+        text: "এই ফাটল ধরা আয়নাটি দেখে আপনার মনে প্রথম কী ভাবনা এল?",
+        options: [
+          { text: "ফাটল থাকলেও নিজেকে নতুন করে গড়ে তোলা যায়।", score: 4 },
+          { text: "ভাঙা জিনিস, সাবধানে সরিয়ে রাখা উচিত।", score: 3 },
+          { text: "নিজের ভেতরের কোনো খুঁত বা ভুলের কথা মনে পড়ছে।", score: 2 },
+          { text: "লজ্জা ও নিজেকে অসম্পূর্ণ মনে হচ্ছে।", score: 1 }
+        ]
+      },
+      {
+        emoId: 6,
+        svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" rx="12" fill="#1e293b"/><polygon points="20,140 110,35 190,140" fill="#475569"/><polygon points="100,140 185,50 250,140" fill="#334155"/><polygon points="110,35 90,60 125,60" fill="#f8fafc"/><circle cx="210" cy="35" r="14" fill="#fbbf24"/></svg>`,
+        text: "এই উঁচু পাহাড়ের চূড়াটি দেখে আপনার ভেতরের অনুভূতি কী?",
+        options: [
+          { text: "সাহস ও চূড়ায় ওঠার অদম্য ইচ্ছা।", score: 4 },
+          { text: "চ্যালেঞ্জিং, তবে চেষ্টা করে দেখা যায়।", score: 3 },
+          { text: "অনেক উঁচু, উঠতে গেলে পড়ে যাওয়ার ভয় লাগছে।", score: 2 },
+          { text: "নিচে দাঁড়িয়ে থাকাই নিরাপদ, ওপরে ওঠা অসম্ভব।", score: 1 }
+        ]
+      },
+      {
+        emoId: 7,
+        svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" rx="12" fill="#fefce8"/><circle cx="75" cy="75" r="28" fill="#ef4444" opacity="0.85"/><circle cx="130" cy="75" r="28" fill="#3b82f6" opacity="0.85"/><circle cx="185" cy="75" r="28" fill="#10b981" opacity="0.85"/></svg>`,
+        text: "বিভিন্ন রঙের এই মিলনমেলা দেখে আপনার কেমন লাগছে?",
+        options: [
+          { text: "প্রাণবন্ত, আকর্ষণীয় ও নতুন কিছুর প্রতি আগ্রহ জাগছে।", score: 4 },
+          { text: "বেশ রঙিন ও দেখতে ভালো লাগছে।", score: 3 },
+          { text: "তেমন কোনো আগ্রহ পাচ্ছি না।", score: 2 },
+          { text: "রংগুলো চোখে লাগছে, কেমন যেন বিরক্তি হচ্ছে।", score: 1 }
+        ]
+      },
+      {
+        emoId: 8,
+        svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" rx="12" fill="#f1f5f9"/><rect x="65" y="20" width="130" height="110" fill="none" stroke="#334155" stroke-width="4"/><path d="M65 50 H160 V95 H100 V70 H130" fill="none" stroke="#334155" stroke-width="4"/><circle cx="130" cy="70" r="6" fill="#2563eb"/></svg>`,
+        text: "এই গোলকধাঁধা (Maze) দেখে আপনার প্রথম প্রতিক্রিয়া কী?",
+        options: [
+          { text: "ঠান্ডা মাথায় দেখলে বেরোনোর বাস্তব পথ ঠিকই পাওয়া যাবে।", score: 4 },
+          { text: "একটু জটিল, তবে চেষ্টা করলে সমাধান হবে।", score: 3 },
+          { text: "মাথাটা একটু গুলিয়ে যাচ্ছে, কোন দিকে যাব বুঝতে পারছি না।", score: 2 },
+          { text: "পুরোপুরি বিভ্রান্তিকর, এখান থেকে বেরোনো যাবে না।", score: 1 }
+        ]
+      },
+      {
+        emoId: 9,
+        svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" rx="12" fill="#fff7ed"/><path d="M0 110 H260 V150 H0 Z" fill="#7c2d12"/><circle cx="130" cy="110" r="42" fill="#f97316"/><path d="M130 50 V30 M85 68 L70 53 M175 68 L190 53" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/></svg>`,
+        text: "দিগন্তে এই সূর্যোদয়ের ছবিটি দেখে আপনার মনে কী ভাবনা জাগছে?",
+        options: [
+          { text: "নতুন সকাল, নতুন আশা ও এগিয়ে যাওয়ার উৎসাহ।", score: 4 },
+          { text: "সুন্দর দৃশ্য, দিনটা ভালো কাটবে মনে হচ্ছে।", score: 3 },
+          { text: "এটা সূর্যাস্ত বলে মনে হচ্ছে, দিন শেষ হয়ে আসছে।", score: 2 },
+          { text: "কোনো আশা জাগছে না, মনে হচ্ছে আবার অন্ধকার নামবে।", score: 1 }
+        ]
+      },
+      {
+        emoId: 10,
+        svg: `<svg viewBox="0 0 260 150"><rect width="260" height="150" rx="12" fill="#e0f2fe"/><rect x="75" y="20" width="110" height="110" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="5"/><line x1="130" y1="20" x2="130" y2="130" stroke="#0284c7" stroke-width="4"/><line x1="75" y1="75" x2="185" y2="75" stroke="#0284c7" stroke-width="4"/><circle cx="155" cy="48" r="10" fill="#fde047"/></svg>`,
+        text: "খোলা জানালার ওপারে নীল আকাশ দেখে আপনার মনের অনুভূতি কী?",
+        options: [
+          { text: "মুক্ত বাতাস, সুখ ও গভীর মানসিক স্বাচ্ছন্দ্য।", score: 4 },
+          { text: "বেশ আরামদায়ক ও শান্ত লাগছে।", score: 3 },
+          { text: "বাইরেটা সুন্দর, কিন্তু নিজেকে ঘরে বন্দী মনে হচ্ছে।", score: 2 },
+          { text: "একাকীত্ব ও অকারণ মন খারাপ লাগছে।", score: 1 }
+        ]
+      }
+    ];
+
+    const levelMeta = {
+      1: { title: "লেভেল ১: গল্পের আয়না", questions: level1Questions, hasStory: true },
+      2: { title: "লেভেল ২: মনের গভীরতা", questions: level2Questions, hasStory: false },
+      3: { title: "লেভেল ৩: বাস্তব প্রতিক্রিয়া", questions: level3Questions, hasStory: false },
+      4: { title: "লেভেল ৪: দৃশ্যপট ও অনুভূতি", questions: level4Questions, hasStory: false }
+    };
+
+    // ==================== STATE ====================
+    let activeLevel = 1;
+    let userName = "";
+    let userPasscode = "";
+    let currentQIdx = 0;
+    let selectedOptionIdx = null;
+    let userScores = []; // { emoId, score, timedOut }
+    let timerInterval = null;
+    let timeLeft = 60;
+    let lastResultData = null;
+
+    // ==================== HELPERS ====================
+    function toBn(n) {
+      const d = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      return String(n).replace(/\d/g, x => d[x]);
+    }
+
+    function showView(viewId) {
+      stopTTS();
+      clearInterval(timerInterval);
+      ["home", "auth", "story", "quiz", "result"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add("hidden");
+      });
+      document.getElementById(`view-${viewId}`).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== AUTH FLOW ====================
+    function openAuthModal(level) {
+      activeLevel = level;
+      document.getElementById("auth-level-badge").textContent = `লেভেল ${toBn(level)}`;
+      document.getElementById("auth-level-title").textContent = levelMeta[level].title;
+      document.getElementById("auth-error").classList.add("hidden");
+      showView("auth");
+    }
+
+    function proceedFromAuth() {
+      const nameVal = document.getElementById("input-name").value.trim();
+      const passVal = document.getElementById("input-passcode").value.trim();
+      if (!nameVal || !passVal) {
+        document.getElementById("auth-error").classList.remove("hidden");
+        return;
+      }
+      userName = nameVal;
+      userPasscode = passVal;
+      currentQIdx = 0;
+      userScores = [];
+
+      if (levelMeta[activeLevel].hasStory) {
+        showView("story");
+      } else {
+        startQuizNow();
+      }
+    }
+
+    // ==================== QUIZ ENGINE & 60s TIMER ====================
+    function startQuizNow() {
+      showView("quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearInterval(timerInterval);
+      const qList = levelMeta[activeLevel].questions;
+      const q = qList[currentQIdx];
+      selectedOptionIdx = null;
+
+      document.getElementById("quiz-level-name").textContent = levelMeta[activeLevel].title;
+      document.getElementById("quiz-counter").textContent = `প্রশ্ন ${toBn(currentQIdx + 1)} / ${toBn(qList.length)}`;
+      document.getElementById("quiz-progress").style.width = `${Math.round(((currentQIdx + 1) / qList.length) * 100)}%`;
+      document.getElementById("quiz-question").textContent = q.text;
+
+      // SVG Display for Level 4
+      const svgBox = document.getElementById("svg-container");
+      if (q.svg) {
+        svgBox.innerHTML = q.svg;
+        svgBox.classList.remove("hidden");
+      } else {
+        svgBox.innerHTML = "";
+        svgBox.classList.add("hidden");
+      }
+
+      // Render Options
+      const optBox = document.getElementById("quiz-options");
+      optBox.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-blue-400 hover:bg-blue-50/60 text-sm sm:text-base transition";
+        btn.textContent = opt.text;
+        btn.onclick = () => selectOption(idx, btn);
+        optBox.appendChild(btn);
+      });
+
+      document.getElementById("quiz-next-btn").textContent =
+        currentQIdx === qList.length - 1 ? "ফলাফল দেখুন →" : "পরবর্তী প্রশ্ন →";
+
+      startQuestionTimer();
+    }
+
+    function selectOption(idx, btnEl) {
+      selectedOptionIdx = idx;
+      document.querySelectorAll(".opt-btn").forEach(b => {
+        b.classList.remove("border-blue-600", "bg-blue-50", "font-bold", "text-blue-900");
+        b.classList.add("border-slate-200", "bg-slate-50");
+      });
+      btnEl.classList.remove("border-slate-200", "bg-slate-50");
+      btnEl.classList.add("border-blue-600", "bg-blue-50", "font-bold", "text-blue-900");
+    }
+
+    function startQuestionTimer() {
+      timeLeft = 60;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          // Time out: record 0 score and move to next automatically
+          const q = levelMeta[activeLevel].questions[currentQIdx];
+          userScores.push({ emoId: q.emoId, score: 0, timedOut: true });
+          advanceQuiz();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timer-display");
+      const box = document.getElementById("timer-box");
+      display.textContent = `${toBn(timeLeft)} সেকেন্ড`;
+      if (timeLeft <= 10) {
+        box.classList.add("bg-red-600", "text-white", "border-red-600");
+        box.classList.remove("bg-red-50", "text-red-700");
+      } else {
+        box.classList.remove("bg-red-600", "text-white", "border-red-600");
+        box.classList.add("bg-red-50", "text-red-700");
+      }
+    }
+
+    function submitAnswer() {
+      if (selectedOptionIdx === null) {
+        alert("অনুগ্রহ করে একটি উত্তর নির্বাচন করুন (স্কিপ করার অপশন নেই)।");
+        return;
+      }
+      clearInterval(timerInterval);
+      const q = levelMeta[activeLevel].questions[currentQIdx];
+      userScores.push({ emoId: q.emoId, score: q.options[selectedOptionIdx].score, timedOut: false });
+      advanceQuiz();
+    }
+
+    function advanceQuiz() {
+      const qList = levelMeta[activeLevel].questions;
+      if (currentQIdx < qList.length - 1) {
+        currentQIdx++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // ==================== RESULTS, TIMESTAMP, COPY & WHATSAPP ====================
+    function showResults() {
+      showView("result");
+
+      const now = new Date();
+      const timestamp = now.toLocaleString("bn-BD", {
+        year: "numeric", month: "long", day: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: true
+      });
+
+      document.getElementById("res-level-title").textContent = levelMeta[activeLevel].title;
+      document.getElementById("res-name").textContent = userName;
+      document.getElementById("res-passcode").textContent = userPasscode;
+      document.getElementById("res-timestamp").textContent = timestamp;
+
+      // Aggregate per emotion
+      const emoSum = {};
+      const emoMax = {};
+      emotions.forEach(e => { emoSum[e.id] = 0; emoMax[e.id] = 0; });
+
+      let timeoutCount = 0;
+      userScores.forEach(s => {
+        emoSum[s.emoId] += s.score;
+        emoMax[s.emoId] += 4;
+        if (s.timedOut) timeoutCount++;
+      });
+
+      const results = emotions.map(e => {
+        const pct = emoMax[e.id] > 0 ? Math.round((emoSum[e.id] / emoMax[e.id]) * 100) : 0;
+        return { ...e, pct };
+      });
+
+      const avgPct = Math.round(results.reduce((a, b) => a + b.pct, 0) / results.length);
+      document.getElementById("res-percent").textContent = `${toBn(avgPct)}%`;
+
+      let status = "";
+      if (avgPct >= 80) status = "চমৎকার মানসিক ভারসাম্য! আপনার ইতিবাচক তরঙ্গ অত্যন্ত দৃঢ়।";
+      else if (avgPct >= 60) status = "ভালো ভারসাম্য, তবে নির্দিষ্ট কয়েকটি আবেগে যত্ন নিলে আরও শান্তি পাবেন।";
+      else if (avgPct >= 40) status = "মাঝারি ভারসাম্য—ইতিবাচক চর্চা ও সচেতনতা বাড়ানো প্রয়োজন।";
+      else status = "মানসিক চাপ বা ভারসাম্যহীনতা বেশি; নিজের যত্ন ও বিশ্রাম জরুরি।";
+      document.getElementById("res-status").textContent = status;
+
+      const timeoutEl = document.getElementById("res-timeout-note");
+      if (timeoutCount > 0) {
+        timeoutEl.textContent = `নোট: ${toBn(timeoutCount)}টি প্রশ্নে ১ মিনিট সময় শেষ হওয়ায় ০ নম্বর যুক্ত হয়েছে।`;
+        timeoutEl.classList.remove("hidden");
+      } else {
+        timeoutEl.classList.add("hidden");
+      }
+
+      const desc = [...results].sort((a, b) => b.pct - a.pct);
+      const asc = [...results].sort((a, b) => a.pct - b.pct);
+
+      document.getElementById("res-strengths").innerHTML = desc.slice(0, 2)
+        .map(r => `<li><strong>${r.pos}</strong> (${toBn(r.pct)}%)</li>`).join("");
+      document.getElementById("res-focus").innerHTML = asc.slice(0, 2)
+        .map(r => `<li><strong>${r.neg}</strong> (ইতিবাচক: ${toBn(r.pct)}%)</li>`).join("");
+
+      document.getElementById("res-details").innerHTML = results.map(r => {
+        const barColor = r.pct >= 75 ? "bg-emerald-500" : r.pct >= 50 ? "bg-amber-500" : "bg-red-500";
+        const txtColor = r.pct >= 75 ? "text-emerald-700" : r.pct >= 50 ? "text-amber-700" : "text-red-700";
+        return `
+          <div class="border border-slate-200 rounded-xl p-4 bg-white shadow-sm">
+            <div class="flex justify-between font-bold text-sm mb-1.5">
+              <span>${toBn(r.id)}. ${r.pos}</span>
+              <span class="${txtColor}">${toBn(r.pct)}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-red-100 rounded-full overflow-hidden mb-2">
+              <div class="${barColor} h-full rounded-full" style="width:${r.pct}%"></div>
+            </div>
+            <p class="text-xs text-slate-600">
+              <strong>বিপরীত আবেগ:</strong> ${r.neg}<br>
+              <strong>পরামর্শ:</strong> ${r.advice}
+            </p>
+          </div>
+        `;
+      }).join("");
+
+      lastResultData = {
+        levelTitle: levelMeta[activeLevel].title,
+        name: userName,
+        passcode: userPasscode,
+        timestamp,
+        avgPct,
+        status,
+        timeoutCount,
+        results,
+        desc,
+        asc
+      };
+    }
+
+    function buildShareText() {
+      const d = lastResultData;
+      let txt = `চক্রধাম — কসমিক হিলিং স্টেশন\nমাইন্ড ওয়েভ টেস্ট (${d.levelTitle})\n`;
+      txt += `------------------------\n`;
+      txt += `নাম: ${d.name}\nপাসকোড: ${d.passcode}\nসময়: ${d.timestamp}\n`;
+      txt += `সামগ্রিক ভারসাম্য: ${d.avgPct}%\nমূল্যায়ন: ${d.status}\n`;
+      if (d.timeoutCount > 0) txt += `(সময় শেষ হওয়ায় ০ নম্বর: ${d.timeoutCount}টি প্রশ্ন)\n`;
+      txt += `\n১০টি আবেগের স্কোর:\n`;
+      d.results.forEach(r => {
+        txt += `${r.id}. ${r.pos}: ${r.pct}%\n`;
+      });
+      return txt;
+    }
+
+    function copyResultText() {
+      navigator.clipboard.writeText(buildShareText()).then(() => {
+        const toast = document.getElementById("copy-toast");
+        toast.textContent = "ফলাফল সফলভাবে কপি করা হয়েছে!";
+        setTimeout(() => toast.textContent = "", 3000);
+      });
+    }
+
+    function shareWhatsApp() {
+      const url = `https://wa.me/?text=${encodeURIComponent(buildShareText())}`;
+      window.open(url, "_blank");
+    }
+
+    // ==================== MOBILE TTS ====================
+    let voices = [];
+    if ("speechSynthesis" in window) {
+      voices = window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => { voices = window.speechSynthesis.getVoices(); };
+    }
+
+    function speakRaw(text, isStory = false) {
+      if (!("speechSynthesis" in window)) {
+        alert("আপনার ব্রাউজারে অডিও শোনানোর সুবিধা (TTS) সমর্থিত নয়।");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      if (voices.length === 0) voices = window.speechSynthesis.getVoices();
+      const bnVoice = voices.find(v => v.lang.toLowerCase().startsWith("bn"));
+      if (bnVoice) { utter.voice = bnVoice; utter.lang = bnVoice.lang; }
+      else { utter.lang = "bn-IN"; }
+      utter.rate = 0.95;
+
+      if (isStory) {
+        utter.onstart = () => {
+          document.getElementById("play-story-btn").classList.add("hidden");
+          document.getElementById("stop-story-btn").classList.remove("hidden");
+          document.getElementById("tts-status").textContent = "গল্পটি শোনানো হচ্ছে...";
+        };
+        utter.onend = utter.onerror = () => {
+          document.getElementById("play-story-btn").classList.remove("hidden");
+          document.getElementById("stop-story-btn").classList.add("hidden");
+          document.getElementById("tts-status").textContent = "";
+        };
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakStory() {
+      speakRaw(document.getElementById("story-text").innerText, true);
+    }
+
+    function speakResult() {
+      if (!lastResultData) return;
+      const d = lastResultData;
+      const msg = `${d.name}, আপনার ${d.levelTitle} এর সামগ্রিক মানসিক ভারসাম্য ${d.avgPct} শতাংশ। ${d.status} আপনার সবচেয়ে শক্তিশালী দিক হলো ${d.desc[0].pos}। আর যে বিষয়ে যত্ন নেওয়া প্রয়োজন, তা হলো ${d.asc[0].neg}।`;
+      speakRaw(msg, false);
+    }
+
+    function stopTTS() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("play-story-btn")?.classList.remove("hidden");
+      document.getElementById("stop-story-btn")?.classList.add("hidden");
+      if (document.getElementById("tts-status")) document.getElementById("tts-status").textContent = "";
+    }
+  </script>
+</body>
+</html>
