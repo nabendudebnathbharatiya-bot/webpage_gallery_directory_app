@@ -12,6 +12,9 @@
     <title>Egg Therapy Game ডিম থেরাপি</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ছবি সেভ করার জন্য html2canvas লাইব্রেরি -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         
@@ -29,7 +32,6 @@
         .float-up { animation: floatUpAnim 1s ease-out forwards; }
         @keyframes floatUpAnim { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-60px) scale(1.5); opacity: 0; text-shadow: 0px 0px 10px rgba(255,0,0,0.8); } }
 
-        /* কাস্টম স্ক্রলবার ডিজাইন */
         .custom-scrollbar::-webkit-scrollbar { width: 8px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: #fef08a; border-radius: 10px; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #fca5a5; border-radius: 10px; }
@@ -38,23 +40,26 @@
 </head>
 <body class="bg-yellow-50 text-gray-800 min-h-screen select-none overflow-hidden flex flex-col items-center">
 
-    <audio id="bg-music" loop></audio>
+    <audio id="bg-music" loop autoplay></audio>
     <audio id="splat-sound"></audio>
 
+    <!-- ইন্ট্রো স্ক্রিন -->
     <div id="screen-intro" class="w-full h-screen flex flex-col items-center justify-center bg-white p-8 text-center relative z-40">
         <h1 id="intro-title" class="text-4xl md:text-5xl font-extrabold text-red-600 mb-8 drop-shadow-sm">
-        ডিম থেরাপি গেম 🥚</h1>
+            ডিম থেরাপি গেম 🥚
+        </h1>
         <div class="space-y-4 text-left w-full max-w-md mb-8">
             <p class="flex items-center gap-3 text-lg"><span class="text-3xl">🦹‍♂️</span> ছবি বা গ্যালারি থেকে সিলেক্ট করুন।</p>
             <p class="flex items-center gap-3 text-lg"><span class="text-3xl">🎯</span> ডিম ছুঁড়লেই শুনবেন ফাটানোর সাউন্ড।</p>
             <p class="flex items-center gap-3 text-lg"><span class="text-3xl">🗯️</span> প্রতি ডিমে ভাসবে মজার স্লোগান!</p>
-            <p class="flex items-center gap-3 text-lg"><span class="text-3xl">📸</span> কমেন্ট লিখে ম্যানুয়ালি স্ক্রিনশট নিন।</p>
+            <p class="flex items-center gap-3 text-lg"><span class="text-3xl">📥</span> কমেন্ট লিখে ছবিটি সরাসরি সেভ করুন।</p>
         </div>
         <button onclick="startGamePlay()" class="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-10 rounded-full text-xl shadow-lg transform hover:scale-105 transition">
             খেলা শুরু করি
         </button>
     </div>
 
+    <!-- সিলেকশন স্ক্রিন -->
     <div id="screen-selection" class="hidden w-full max-w-3xl mt-6 flex-col items-center text-center px-4 z-30">
         <h2 class="text-3xl font-bold text-gray-800 mb-4">যাকে ডিম মারতে চান তাকে বেছে নিন</h2>
         
@@ -78,7 +83,7 @@
         </div>
 
         <div id="error-state" class="hidden my-4 bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg">
-            <p id="error-message" class="font-bold">নেটওয়ার্ক এরর। লিস্ট লোড হয়নি।</p>
+            <p id="error-message" class="font-bold">নেটওয়ার্ক এরর। লিস্ট লোড হয়নি।</p>
             <button onclick="fetchGameData()" class="mt-3 bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded">আবার চেষ্টা করুন</button>
         </div>
 
@@ -87,37 +92,93 @@
         </div>
     </div>
 
+    <!-- গেম স্ক্রিন -->
     <div id="screen-game" class="hidden w-full h-screen flex flex-col items-center bg-gray-200 relative z-20">
         <div id="full-capture-area" class="relative w-full max-w-lg mx-auto h-full flex flex-col bg-gray-300 shadow-2xl">
             
-            <div class="z-30 bg-white/95 backdrop-blur px-6 py-3 shadow-sm flex justify-between items-center w-full border-b border-gray-200">
+            <!-- উপরের হেডার -->
+            <div class="z-30 bg-white/95 backdrop-blur px-4 py-3 shadow-sm flex justify-between items-center w-full border-b border-gray-200">
                 <div>
-                    <h2 id="game-header-title" class="text-base text-gray-500 font-bold mb-1">ডিম থেরাপি গেম</h2>
-                    <p class="text-lg font-bold">ডিম মারা হয়েছে: <span id="score" class="text-red-600 text-3xl">0</span></p>
+                    <h2 id="game-header-title" class="text-sm text-gray-500 font-bold">ডিম থেরাপি গেম</h2>
+                    <p class="text-base font-bold">ডিম মারা হয়েছে: <span id="score" class="text-red-600 text-2xl">0</span></p>
                 </div>
-                <button id="comment-btn" onclick="handleCommentAndFreeze()" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full text-sm shadow-md transition-all flex items-center gap-2">
-                    💬 কমেন্ট লিখুন
+                <div class="flex items-center gap-2" data-html2canvas-ignore="true">
+                    <button id="comment-btn" onclick="openCommentModal()" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-3 rounded-full text-xs md:text-sm shadow-md transition-all">
+                        💬 কমেন্ট
+                    </button>
+                    <button id="save-btn" onclick="saveGameImage()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-3 rounded-full text-xs md:text-sm shadow-md transition-all">
+                        📥 সেভ করুন
+                    </button>
+                </div>
+            </div>
+
+            <!-- ছবি পাল্টানো ও রিসেট বাটন (সেভ করার সময় এগুলো ছবিতে আসবে না) -->
+            <div class="absolute bottom-4 right-4 z-40 flex gap-2" data-html2canvas-ignore="true">
+                <button onclick="resetGameField()" class="bg-red-500/90 hover:bg-red-600 text-white px-3 py-2 rounded-full shadow-lg text-xs font-bold">
+                    🔄 রিসেট
+                </button>
+                <button id="back-btn" onclick="showScreen('screen-selection')" class="bg-white/90 hover:bg-white text-gray-800 px-3 py-2 rounded-full shadow-lg text-xs font-bold">
+                    🔙 ছবি পাল্টান
                 </button>
             </div>
 
-            <button id="back-btn" onclick="showScreen('screen-selection')" class="absolute bottom-4 right-4 z-40 bg-white/80 hover:bg-white text-gray-800 p-2 rounded-full shadow-lg backdrop-blur text-sm font-bold">
-                🔙 ছবি পাল্টান
-            </button>
-
+            <!-- মূল খেলার এরিয়া -->
             <div id="game-area" class="relative w-full flex-grow overflow-hidden cursor-crosshair">
-                <img id="target-image" src="" alt="Criminal" class="absolute inset-0 w-full h-full object-cover pointer-events-none z-0">
+                <img id="target-image" src="" alt="Target" class="absolute inset-0 w-full h-full object-cover pointer-events-none z-0">
                 <div id="splat-container" class="absolute inset-0 pointer-events-none z-10"></div>
+                
+                <!-- কমেন্ট দেখানোর জায়গা -->
+                <div id="fixed-comment-wrapper" class="hidden absolute bottom-16 left-0 w-full flex justify-center z-50 px-4 pointer-events-none">
+                    <div id="fixed-comment-text" class="bg-black/85 text-white px-5 py-3 rounded-2xl text-lg md:text-2xl font-extrabold shadow-2xl text-center border-2 border-yellow-400 break-words max-w-full"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- কাস্টম কমেন্ট লেখার পপ-আপ (Modal) -->
+    <div id="comment-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl">
+            <h3 class="text-xl font-bold text-gray-800 mb-3">ছবির ওপর কমেন্ট লিখুন</h3>
+            <input type="text" id="comment-input" placeholder="এখানে আপনার কমেন্ট লিখুন..." class="w-full border-2 border-gray-300 rounded-xl px-4 py-2 mb-4 focus:outline-none focus:border-blue-500 text-lg">
+            <div class="flex justify-end gap-2">
+                <button onclick="closeCommentModal()" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold px-4 py-2 rounded-xl">বাতিল</button>
+                <button onclick="applyComment()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2 rounded-xl">বসান</button>
             </div>
         </div>
     </div>
 
     <script>
         let score = 0;
-        let isGameFrozen = false; 
+        let isMusicStarted = false;
         const slogans = ["চোর!", "চিটার!", "ভণ্ড!", "পাজি!", "দুর্নীতিবাজ!", "শরম নাই!", "লুটেরা!", "ঠগবাজ!"];
 
-        // পেজ লোড হলেই ব্যাকগ্রাউন্ডে ডেটা ফেচ শুরু হবে, কিন্তু ইন্ট্রো স্ক্রিন থাকবে
-        window.onload = () => fetchGameData();
+        window.onload = () => {
+            fetchGameData();
+            setupAutoMusic();
+        };
+
+        // অটো মিউজিক চালু করার ফাংশন
+        function playBgMusic() {
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic.src && !isMusicStarted) {
+                bgMusic.volume = 0.35;
+                bgMusic.play().then(() => {
+                    isMusicStarted = true;
+                }).catch(e => console.log("Waiting for user interaction for audio..."));
+            }
+        }
+
+        function setupAutoMusic() {
+            const triggerAudio = () => {
+                playBgMusic();
+                if (isMusicStarted) {
+                    document.removeEventListener('click', triggerAudio);
+                    document.removeEventListener('touchstart', triggerAudio);
+                }
+            };
+            document.addEventListener('click', triggerAudio);
+            document.addEventListener('touchstart', triggerAudio);
+        }
 
         function showScreen(screenId) {
             document.getElementById('screen-intro').classList.add('hidden');
@@ -128,13 +189,8 @@
             document.getElementById(screenId).classList.add('flex');
         }
 
-        // ইন্ট্রো থেকে খেলা শুরু বোতাম চাপলে মিউজিক বাজবে এবং সিলেকশন পেজ আসবে
         function startGamePlay() {
-            const bgMusic = document.getElementById('bg-music');
-            if (bgMusic.src) {
-                bgMusic.volume = 0.3;
-                bgMusic.play().catch(e => console.log("Audio play error:", e));
-            }
+            playBgMusic();
             showScreen('screen-selection');
         }
 
@@ -149,10 +205,8 @@
             galleryLoader.classList.add('flex');
 
             try {
-                // ক্যাশ এড়ানোর জন্য টাইমস্ট্যাম্প যুক্ত করা হয়েছে
                 const timestamp = new Date().getTime();
                 const response = await fetch(`criminals.json?v=${timestamp}`);
-                
                 if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
                 
                 const gameData = await response.json();
@@ -162,8 +216,13 @@
                 document.getElementById('game-header-title').innerText = title;
                 document.title = title;
 
-                if(gameData.bgMusic) document.getElementById('bg-music').src = gameData.bgMusic;
-                if(gameData.splatSound) document.getElementById('splat-sound').src = gameData.splatSound;
+                if (gameData.bgMusic) {
+                    document.getElementById('bg-music').src = gameData.bgMusic;
+                    playBgMusic(); // ডেটা লোড হলেই অটো প্লে চেষ্টা করবে
+                }
+                if (gameData.splatSound) {
+                    document.getElementById('splat-sound').src = gameData.splatSound;
+                }
 
                 if (Array.isArray(gameData.criminals)) {
                     gameData.criminals.forEach(criminal => {
@@ -183,7 +242,6 @@
 
                 galleryLoader.classList.add('hidden');
                 galleryLoader.classList.remove('flex');
-
             } catch (error) {
                 console.error("Fetch failed:", error);
                 errorState.classList.remove('hidden');
@@ -234,23 +292,15 @@
 
         function resetGameField() {
             score = 0;
-            isGameFrozen = false;
             document.getElementById('score').innerText = score;
             document.getElementById('splat-container').innerHTML = '';
-            
-            const oldCommentWrapper = document.getElementById('fixed-comment-wrapper');
-            if (oldCommentWrapper) oldCommentWrapper.remove();
-
-            const btn = document.getElementById('comment-btn');
-            btn.innerHTML = "💬 কমেন্ট লিখুন";
-            btn.className = "bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-full text-sm shadow-md transition-all flex items-center gap-2";
-            
-            document.getElementById('back-btn').style.display = 'block';
+            document.getElementById('fixed-comment-wrapper').classList.add('hidden');
+            document.getElementById('fixed-comment-text').innerText = '';
+            document.getElementById('comment-input').value = '';
         }
 
+        // ডিম ছোঁড়ার ইভেন্ট
         document.getElementById('game-area').addEventListener('mousedown', function(e) {
-            if (isGameFrozen) return; 
-
             score++;
             document.getElementById('score').innerText = score;
 
@@ -309,43 +359,60 @@
                 sloganEl.style.top = `${targetY - 40}px`;
                 document.getElementById('splat-container').appendChild(sloganEl);
                 setTimeout(() => sloganEl.remove(), 1000);
-
             }, 300);
         });
 
-        function handleCommentAndFreeze() {
-            const btn = document.getElementById('comment-btn');
+        // কমেন্ট মডাল ওপেন, ক্লোজ এবং সেট করা
+        function openCommentModal() {
+            document.getElementById('comment-modal').classList.remove('hidden');
+            document.getElementById('comment-input').focus();
+        }
 
-            if (isGameFrozen) {
-                resetGameField();
-                return;
+        function closeCommentModal() {
+            document.getElementById('comment-modal').classList.add('hidden');
+        }
+
+        function applyComment() {
+            const text = document.getElementById('comment-input').value.trim();
+            const wrapper = document.getElementById('fixed-comment-wrapper');
+            const textDiv = document.getElementById('fixed-comment-text');
+
+            if (text !== "") {
+                textDiv.innerText = text;
+                wrapper.classList.remove('hidden');
+            } else {
+                wrapper.classList.add('hidden');
             }
+            closeCommentModal();
+        }
 
-            const userComment = prompt("ছবির ওপর স্থায়ীভাবে বসানোর জন্য কমেন্টটি লিখুন:", "");
+        // ছবি সেভ (ডাউনলোড) করার ফাংশন
+        function saveGameImage() {
+            const saveBtn = document.getElementById('save-btn');
+            const originalText = saveBtn.innerHTML;
+            saveBtn.innerHTML = "⏳ সেভ হচ্ছে...";
+            saveBtn.disabled = true;
+
+            const captureArea = document.getElementById('full-capture-area');
             
-            if (userComment && userComment.trim() !== "") {
-                isGameFrozen = true; 
+            html2canvas(captureArea, {
+                useCORS: true,
+                allowTaint: true,
+                scale: 2 // ছবির কোয়ালিটি ভালো রাখার জন্য
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `egg-therapy-${Date.now()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
 
-                const commentWrapper = document.createElement('div');
-                commentWrapper.id = 'fixed-comment-wrapper';
-                commentWrapper.className = "absolute bottom-16 left-0 w-full flex justify-center z-40 px-4 pointer-events-none";
-
-                const commentDiv = document.createElement('div');
-                commentDiv.innerText = userComment;
-                commentDiv.className = "bg-black/85 text-white px-6 py-3 rounded-2xl text-xl md:text-2xl font-extrabold shadow-2xl text-center border-2 border-white/50 break-words drop-shadow-lg max-w-full";
-                
-                commentWrapper.appendChild(commentDiv);
-                document.getElementById('game-area').appendChild(commentWrapper);
-
-                document.getElementById('back-btn').style.display = 'none';
-
-                btn.innerHTML = "🔄 রিসেট / আবার খেলুন";
-                btn.className = "bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-full text-sm shadow-md transition-all flex items-center gap-2";
-
-                setTimeout(() => {
-                    alert("⏸️ খেলা বন্ধ করা হয়েছে এবং কমেন্ট লক করা হয়েছে!\n\nএখন আপনার মোবাইলের বাটন চেপে ম্যানুয়ালি সুন্দর একটি স্ক্রিনশট নিয়ে নিন। 📸");
-                }, 200);
-            }
+                saveBtn.innerHTML = originalText;
+                saveBtn.disabled = false;
+            }).catch(err => {
+                console.error("Save error:", err);
+                alert("ছবি সেভ করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+                saveBtn.innerHTML = originalText;
+                saveBtn.disabled = false;
+            });
         }
     </script>
 </body>
