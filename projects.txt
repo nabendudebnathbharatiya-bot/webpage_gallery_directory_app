@@ -101,13 +101,20 @@ File: index.html | egg_therapy_game/index.html
 File: criminals.json | egg_therapy_game/criminals.json
 
 ---
-
 Title: mind wave test
 Description: imotional and psychological function test
 Tags: Tailwind CSS, HTML,JS
 Thumbnail: mind-wave-test/images.jpeg
 Demo:mind-wave-test/index.html
 File: index.html | mind-wave-test/index.html
+---
+
+Title: junior mind wave test
+Description: children's imotional and psychological function test
+Tags: Tailwind CSS, HTML,JS
+Thumbnail: mind-wave-test/imas.jpg
+Demo:mind-wave-test-children/index.html
+File: index.html | mind-wave-test-children/index.html
 
 
 
