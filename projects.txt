@@ -45,7 +45,7 @@ File: pending file
 
 ---
 
-Title: ad nanagement pro
+Title: ad management pro
 Description: ad manage করুন সর্বত্র লাইভ করুন
 Tags: Tailwind, HTML,JS,CSS
 Thumbnail:
@@ -112,7 +112,7 @@ File: index.html | mind-wave-test/index.html
 Title: junior mind wave test
 Description: children's imotional and psychological function test
 Tags: Tailwind CSS, HTML,JS
-Thumbnail: mind-wave-test/imas.jpg
+Thumbnail: mind-wave-test-children/imas.jpg
 Demo:mind-wave-test-children/index.html
 File: index.html | mind-wave-test-children/index.html
 
