@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>মাইন্ড ওয়েভ জুনিয়র টেস্ট | চক্রধাম — কসমিক হিলিং স্টেশন</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen py-5 px-3 flex justify-center items-start">
+
+  <div class="w-full max-w-3xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+
+    <!-- Top Brand Header -->
+    <header class="bg-gradient-to-r from-indigo-900 via-purple-900 to-indigo-900 text-white px-5 py-5 text-center">
+      <p class="text-xs sm:text-sm font-semibold text-amber-300 tracking-wide">
+        চক্রধাম — কসমিক হিলিং স্টেশন প্রেজেন্টস
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">
+        মাইন্ড ওয়েভ জুনিয়র টেস্ট
+      </h1>
+      <p class="text-xs text-indigo-200 mt-1">
+        ছোটদের ও কিশোরদের ১০টি মূল আবেগের ভারসাম্য ও মানসিক তরঙ্গ বিশ্লেষণ
+      </p>
+    </header>
+
+    <main class="p-5 sm:p-8">
+
+      <!-- ==================== VIEW 0: WELCOME SCREEN ==================== -->
+      <section id="view-welcome" class="text-center py-2 sm:py-4">
+        <div class="max-w-md mx-auto">
+          <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-md mb-6 bg-slate-50">
+            <img src="imas.jpg" alt="মাইন্ড ওয়েভ জুনিয়র টেস্ট স্বাগতম ছবি" class="w-full h-56 sm:h-64 object-cover">
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">
+            স্বাগতম মাইন্ড ওয়েভ জুনিয়র টেস্টে
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
+            ৫–১০ বছর এবং ১১–১৮ বছর বয়সীদের জন্য আলাদা প্রশ্ন সেটআপ। তোমার ভেতরের ১০টি মূল আবেগের ভারসাম্য যাচাই করতে নিচের বাটনে ক্লিক করে শুরু করো।
+          </p>
+          <button onclick="showView('home')" class="w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-base px-10 py-3.5 rounded-xl shadow-lg transition transform hover:scale-[1.02]">
+            Start / শুরু করো →
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 1: HOME MENU (AGE GROUP + 2 LEVELS) ==================== -->
+      <section id="view-home" class="hidden">
+        <div class="text-center mb-5">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">প্রথমে বয়স গ্রুপ ও টেস্ট লেভেল নির্বাচন করুন</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            প্রতিটি বয়স গ্রুপের জন্য সম্পূর্ণ আলাদা প্রশ্ন রয়েছে। প্রতিটি প্রশ্নের জন্য সময় <strong>২ মিনিট</strong>।
+          </p>
+        </div>
+
+        <!-- Age Group Tabs -->
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <button id="tab-kids" onclick="selectAgeGroup('kids')" class="py-3.5 px-4 rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-950 font-bold text-sm sm:text-base transition flex flex-col items-center shadow-sm">
+            <span class="text-xl mb-1">🧸</span>
+            <span>৫ – ১০ বছর</span>
+            <span class="text-xs font-normal opacity-80">জুনিয়র গ্রুপ</span>
+          </button>
+          <button id="tab-teens" onclick="selectAgeGroup('teens')" class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 font-bold text-sm sm:text-base transition flex flex-col items-center">
+            <span class="text-xl mb-1">🚀</span>
+            <span>১১ – ১৮ বছর</span>
+            <span class="text-xs font-normal opacity-80">কিশোর গ্রুপ</span>
+          </button>
+        </div>
+
+        <!-- Level Cards (Dynamic based on Age Group) -->
+        <div id="level-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== VIEW 2: USER NAME & PASSCODE ==================== -->
+      <section id="view-auth" class="hidden max-w-md mx-auto">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <div class="flex flex-wrap gap-2 mb-2">
+            <span id="auth-age-badge" class="inline-block text-xs font-bold bg-purple-100 text-purple-800 px-3 py-1 rounded-full"></span>
+            <span id="auth-level-badge" class="inline-block text-xs font-bold bg-blue-100 text-blue-800 px-3 py-1 rounded-full"></span>
+          </div>
+          <h2 id="auth-level-title" class="text-xl font-bold text-slate-900 mb-1"></h2>
+          <p class="text-xs sm:text-sm text-slate-600 mb-5">
+            টেস্ট শুরু করার আগে তোমার নাম ও নিজের পছন্দের একটি পাসকোড দাও। ফলাফলে এটি যুক্ত থাকবে।
+          </p>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">তোমার নাম *</label>
+              <input id="input-name" type="text" placeholder="যেমন: আরিয়ান / তিয়াশা" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500 text-sm">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1">পাসকোড (তোমার নিজের দেওয়া কোড) *</label>
+              <input id="input-passcode" type="text" placeholder="যেমন: 1234 বা JR-05" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-indigo-500 text-sm">
+            </div>
+            <p id="auth-error" class="text-xs text-red-600 font-semibold hidden">অনুগ্রহ করে নাম এবং পাসকোড দুটোই লেখো।</p>
+          </div>
+
+          <div class="flex gap-3 mt-6">
+            <button onclick="showView('home')" class="w-1/3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm">
+              ফিরে যান
+            </button>
+            <button onclick="proceedFromAuth()" class="w-2/3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">
+              শুরু করো →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: STORY SCREEN (FOR 5-10 LEVEL 1) ==================== -->
+      <section id="view-story" class="hidden">
+        <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-5 mb-5">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+            <h2 class="text-lg sm:text-xl font-bold text-amber-950">গল্প: ছোট্ট পিকুর ছবি আঁকার দিন</h2>
+            <div class="flex gap-2">
+              <button id="play-story-btn" onclick="speakStory()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg">
+                🔊 গল্প শোনো
+              </button>
+              <button id="stop-story-btn" onclick="stopTTS()" class="hidden bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg">
+                ⏹ থামো
+              </button>
+            </div>
+          </div>
+          <p id="tts-status" class="text-xs text-amber-800 font-semibold mb-2"></p>
+          <div id="story-text" class="text-sm sm:text-base text-slate-700 space-y-3 leading-relaxed">
+            <p>পিকু আর মিনি খুব ভালো বন্ধু। স্কুলে ছবি আঁকার প্রতিযোগিতা হবে শুনে পিকু খুব খুশি হলো। আগে যখন পিকু রং করতে পারত না, তখন মিনিই তাকে সুন্দর করে রং করা শিখিয়ে দিয়েছিল।</p>
+            <p>কিন্তু প্রতিযোগিতার দিন পিকুর খুব ভয় লাগল। সে ভাবল, "যদি আমার ছবিটা খারাপ হয়? সবাই যদি আমাকে দেখে হাসে?"—এই ভয়ে সে ছবি আঁকলই না। মিনি মন দিয়ে ছবি এঁকে প্রথম পুরস্কার পেল।</p>
+            <p>মিনির হাতে পুরস্কার দেখে পিকুর খুব রাগ আর হিংসা হলো। সে মিনির সাথে কথা বলা বন্ধ করে দিল এবং ভাবল স্কুলের কেউ তাকে ভালোবাসে না। বাড়ি ফিরে মন খারাপ করে বসে পিকু ভাবল, সে আর কোনোদিন ছবিই আঁকবে না।</p>
+          </div>
+        </div>
+        <div class="text-center">
+          <button onclick="startQuizNow()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-xl shadow-md">
+            গল্প পড়া শেষ, ১০টি প্রশ্ন শুরু করো →
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: QUIZ SCREEN ==================== -->
+      <section id="view-quiz" class="hidden">
+        <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+          <div>
+            <span id="quiz-level-name" class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full"></span>
+            <span id="quiz-counter" class="text-xs sm:text-sm font-bold text-slate-600 ml-2"></span>
+          </div>
+          <div id="timer-box" class="flex items-center gap-1.5 bg-red-50 border border-red-200 text-red-700 px-3 py-1 rounded-full text-sm font-extrabold">
+            <span>⏱</span>
+            <span id="timer-display">২:০০ মিনিট</span>
+          </div>
+        </div>
+
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-5">
+          <div id="quiz-progress" class="bg-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 mb-5 leading-snug"></h3>
+
+        <div id="quiz-options" class="space-y-3 mb-6"></div>
+
+        <div class="flex justify-end">
+          <button id="quiz-next-btn" onclick="submitAnswer()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-xl transition">
+            পরবর্তী প্রশ্ন →
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: RESULT DASHBOARD ==================== -->
+      <section id="view-result" class="hidden">
+        <div class="bg-slate-900 text-white rounded-2xl p-5 mb-5">
+          <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-700 pb-3 mb-3">
+            <div>
+              <p class="text-xs text-amber-300 font-semibold">চক্রধাম — কসমিক হিলিং স্টেশন (জুনিয়র)</p>
+              <h2 id="res-level-title" class="text-lg font-bold"></h2>
+            </div>
+            <span id="res-timestamp" class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg"></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs sm:text-sm">
+            <div><span class="text-slate-400">বয়স গ্রুপ:</span> <strong id="res-age-group" class="text-sky-300"></strong></div>
+            <div><span class="text-slate-400">নাম:</span> <strong id="res-name" class="text-white"></strong></div>
+            <div><span class="text-slate-400">পাসকোড:</span> <strong id="res-passcode" class="text-amber-300"></strong></div>
+          </div>
+        </div>
+
+        <div class="bg-gradient-to-br from-sky-50 to-emerald-50 border border-sky-200 rounded-2xl p-6 text-center mb-6">
+          <p class="text-xs sm:text-sm font-semibold text-slate-600">সামগ্রিক ইতিবাচক ভারসাম্য</p>
+          <div id="res-percent" class="text-5xl font-extrabold text-indigo-700 my-1">0%</div>
+          <p id="res-status" class="text-sm sm:text-base font-bold text-slate-900 mt-1"></p>
+          <p id="res-timeout-note" class="text-xs text-red-600 font-semibold mt-2 hidden"></p>
+          <div class="mt-4 flex justify-center gap-2">
+            <button onclick="speakResult()" class="text-xs bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold">🔊 ফলাফল শুনুন</button>
+            <button onclick="stopTTS()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-800 px-4 py-2 rounded-lg font-semibold">⏹ থামুন</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+            <h3 class="font-bold text-emerald-900 text-sm mb-2">সেরা ২টি ইতিবাচক শক্তি</h3>
+            <ul id="res-strengths" class="text-xs sm:text-sm text-emerald-800 space-y-1 list-disc pl-5"></ul>
+          </div>
+          <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+            <h3 class="font-bold text-red-900 text-sm mb-2">যে ২টি আবেগে যত্ন প্রয়োজন</h3>
+            <ul id="res-focus" class="text-xs sm:text-sm text-red-800 space-y-1 list-disc pl-5"></ul>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-slate-900 text-base mb-3">১০টি আবেগের বিস্তারিত বিশ্লেষণ:</h3>
+        <div id="res-details" class="space-y-3 mb-6"></div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="copyResultText()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-5 py-2.5 rounded-xl text-sm">
+            📋 ফলাফল কপি করুন
+          </button>
+          <button onclick="shareWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm">
+            💬 WhatsApp শেয়ার
+          </button>
+          <button onclick="showView('home')" class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-bold px-5 py-2.5 rounded-xl text-sm">
+            🏠 মূল মেনুতে যান
+          </button>
+        </div>
+        <p id="copy-toast" class="text-center text-emerald-600 font-semibold text-sm mt-3 min-h-[20px]"></p>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // ==================== 10 EMOTIONS ====================
+    const emotions = [
+      { id: 1, pos: "বুদ্ধি ও সঠিক বোঝাপড়া (Wisdom)", neg: "অজ্ঞানতা বা ভুল বোঝা (Ignorance)", advice: "অন্যকে দোষ না দিয়ে নিজের ভুল থেকে শেখার অভ্যাস করলে দ্রুত উন্নতি হবে।" },
+      { id: 2, pos: "সন্তুষ্টি ও শান্তি (Contentment)", neg: "অস্থিরতা ও জেদ (Craving)", advice: "নিজের যা আছে তা নিয়ে খুশি থাকতে শিখলে মন অনেক শান্ত থাকবে।" },
+      { id: 3, pos: "ভালোবাসা ও বন্ধুত্ব (Love)", neg: "হিংসা ও রাগ (Envy & Anger)", advice: "বন্ধুর সাফল্যে খুশি হওয়া এবং রাগ এলে বড় করে শ্বাস নেওয়া খুব জরুরি।" },
+      { id: 4, pos: "কৃতজ্ঞতা ও ধন্যবাদ (Gratitude)", neg: "অকৃতজ্ঞতা (Ingratitude)", advice: "মা-বাবা, শিক্ষক ও বন্ধুদের ছোট সাহায্যের জন্যও 'ধন্যবাদ' বলার অভ্যাস করো।" },
+      { id: 5, pos: "আত্মবিশ্বাস ও স্বাভিমান (Self-respect)", neg: "সংকোচ ও লজ্জা (Shame)", advice: "ভুল করা দোষের নয়; লজ্জা না পেয়ে হাসিমুখে আবার চেষ্টা করাটাই আসল।" },
+      { id: 6, pos: "সাহস ও ভয়মুক্তি (Courage)", neg: "ভয় (Fear)", advice: "ভয় লাগলে মা-বাবা বা বড়দের সাথে কথা বলো এবং ছোট ছোট পদক্ষেপে এগিয়ে যাও।" },
+      { id: 7, pos: "আগ্রহ ও কৌতূহল (Interest)", neg: "অনীহা ও বিরক্তি (Apathy)", advice: "পড়াশোনার পাশাপাশি আঁকা, খেলাধুলা বা গল্পের বইয়ে প্রতিদিন কিছুটা সময় দাও।" },
+      { id: 8, pos: "বাস্তববোধ ও মনোযোগ (Realism)", neg: "বিভ্রান্তি (Confusion)", advice: "কল্পনায় না ভেসে শান্ত মাথায় ভাবো কোন কাজটা এখন করা সবচেয়ে জরুরি।" },
+      { id: 9, pos: "উৎসাহ ও আশা (Optimism)", neg: "নিরাশা ও মনমরা ভাব (Despair)", advice: "একবার না পারলে হাল ছেড়ো না; প্রতিটি চেষ্টাই তোমাকে আরও দক্ষ করে তোলে।" },
+      { id: 10, pos: "সুখ ও প্রফুল্লতা (Happiness)", neg: "দুঃখ ও একাকীত্ব (Sadness)", advice: "মন খারাপ হলে একা না থেকে প্রিয়জনের সাথে গল্প করো বা বাইরে খেলাধুলা করো।" }
+    ];
+
+    // =========================================================================
+    // GROUP A: 5 - 10 YEARS (KIDS)
+    // =========================================================================
+    const kidsLevel1Questions = [
+      { emoId: 1, text: "গল্পে পিকু যে পুরস্কার পেল না, এর আসল কারণ কী বলে তোমার মনে হয়?", options: [
+        { text: "পিকু ভয় পেয়ে ছবিই আঁকেনি, তাই পায়নি।", score: 4 },
+        { text: "পিকু একটু চেষ্টা করলে হয়তো পেত।", score: 3 },
+        { text: "মিনি ভালো এঁকেছে বলে পিকু পায়নি।", score: 2 },
+        { text: "স্কুলের স্যার-ম্যামরা পিকুকে পছন্দ করেন না।", score: 1 }
+      ]},
+      { emoId: 2, text: "পিকু যদি প্রথম পুরস্কার না পেয়ে শুধু একটা চকলেট পেত, তবু কি তার খুশি হওয়া উচিত ছিল?", options: [
+        { text: "হ্যাঁ, যা পাওয়া যায় তা নিয়েই খুশি থাকা ভালো।", score: 4 },
+        { text: "একটু মন খারাপ হলেও পরে খুশি হয়ে যেত।", score: 3 },
+        { text: "না, বড় পুরস্কার না পেলে ভালো লাগে না।", score: 2 },
+        { text: "একদমই না, প্রথম না হলে রাগ করা উচিত।", score: 1 }
+      ]},
+      { emoId: 3, text: "মিনি পুরস্কার পাওয়ায় পিকুর খুব রাগ হলো। তুমি পিকুর জায়গায় থাকলে কী করতে?", options: [
+        { text: "বন্ধু জিতেছে বলে হাততালি দিতাম আর খুশি হতাম।", score: 4 },
+        { text: "নিজের জন্য একটু খারাপ লাগলেও মিনির ওপর রাগ করতাম না।", score: 3 },
+        { text: "মিনির সাথে ওই দিন আর কথা বলতাম না।", score: 2 },
+        { text: "খুব হিংসা হতো আর ওর ওপর রাগ দেখাতাম।", score: 1 }
+      ]},
+      { emoId: 4, text: "মিনি যে আগে পিকুকে রং করা শিখিয়েছিল, পিকুর কি সেটা মনে রাখা উচিত ছিল?", options: [
+        { text: "হ্যাঁ, যে সাহায্য করে তার কথা সবসময় মনে রাখা উচিত।", score: 4 },
+        { text: "মনে রাখা ভালো, তবে রাগ হলে ভুলে যাওয়া যায়।", score: 3 },
+        { text: "ওটা তো অনেক আগের কথা, এখন মনে রেখে লাভ কী!", score: 2 },
+        { text: "না, মিনি এখন জিতেছে তাই ওর সাথে ভাব রাখা যাবে না।", score: 1 }
+      ]},
+      { emoId: 5, text: "সবাই হাসবে ভেবে পিকু ছবি আঁকল না—তোমার কী মনে হয়?", options: [
+        { text: "ভুল হলেও লজ্জা না পেয়ে নিজের মতো আঁকা উচিত ছিল।", score: 4 },
+        { text: "একটু লজ্জা লাগা স্বাভাবিক, তবু চেষ্টা করা যেত।", score: 3 },
+        { text: "ছবি খারাপ হলে সবাই হাসবে, তাই না আঁকাই ভালো।", score: 2 },
+        { text: "লজ্জার ভয়ে সবার সামনে কিছু না করাই ঠিক।", score: 1 }
+      ]},
+      { emoId: 6, text: "প্রতিযোগিতার আগে পিকুর খুব ভয় করছিল। তুমি ওর বন্ধু হলে কী বলতে?", options: [
+        { text: "ভয় পেও না পিকু, সাহস করে আঁকো, তুমি পারবে!", score: 4 },
+        { text: "আগে একটু প্র্যাকটিস করে তারপর আঁকো।", score: 3 },
+        { text: "ভয় লাগলে আজকে আর আঁকতে হবে না।", score: 2 },
+        { text: "হারলে খুব খারাপ লাগবে, তার চেয়ে বাদ দাও।", score: 1 }
+      ]},
+      { emoId: 7, text: "পিকু বলল সে আর কোনোদিন ছবিই আঁকবে না। ওর কী করা উচিত?", options: [
+        { text: "আবার আনন্দের সাথে নতুন নতুন ছবি আঁকা শুরু করা উচিত।", score: 4 },
+        { text: "কয়েকদিন বিশ্রাম নিয়ে আবার আঁকা উচিত।", score: 3 },
+        { text: "শুধু স্কুলের হোমওয়ার্ক থাকলে আঁকবে, নইলে নয়।", score: 2 },
+        { text: "ছবি আঁকা একদম বিরক্তিকর, ছেড়ে দেওয়াই ভালো।", score: 1 }
+      ]},
+      { emoId: 8, text: "পিকু ভাবল স্কুলের কেউ তাকে ভালোবাসে না—এটা কি সত্যি?", options: [
+        { text: "না, এটা পিকুর ভুল ভাবনা; সবাই তাকে ভালোবাসে।", score: 4 },
+        { text: "হয়তো মন খারাপ তাই ওর এমন মনে হচ্ছে।", score: 3 },
+        { text: "হতে পারে, যারা পুরস্কার পায় না তাদের কেউ পছন্দ করে না।", score: 2 },
+        { text: "হ্যাঁ, কেউ ওকে সত্যিই ভালোবাসে না।", score: 1 }
+      ]},
+      { emoId: 9, text: "পরের বার ছবি আঁকার প্রতিযোগিতা হলে পিকুর কী হবে বলে তোমার মনে হয়?", options: [
+        { text: "পিকু মন দিয়ে শিখবে আর দারুণ ছবি আঁকবে।", score: 4 },
+        { text: "আগের চেয়ে একটু ভালো আঁকতে পারবে।", score: 3 },
+        { text: "আবার সেই একই রকম ভয় পাবে।", score: 2 },
+        { text: "পিকু কোনোদিনই ভালো আঁকতে পারবে না।", score: 1 }
+      ]},
+      { emoId: 10, text: "বাড়ি ফিরে মন খারাপ করে বসে থাকা পিকুর মন ভালো করতে কী করা উচিত?", options: [
+        { text: "মা-বাবার সাথে গল্প করা আর বন্ধুদের সাথে খেলতে যাওয়া।", score: 4 },
+        { text: "প্রিয় কার্টুন দেখা বা একটু ঘুমিয়ে নেওয়া।", score: 3 },
+        { text: "চুপচাপ ঘরের এক কোণে একা বসে থাকা।", score: 2 },
+        { text: "কান্নাকাটি করা আর কারো সাথে কথা না বলা।", score: 1 }
+      ]}
+    ];
+
+    const kidsLevel2Questions = [
+      { emoId: 1, text: "খেলতে গিয়ে তোমার পছন্দের খেলনাটা হঠাৎ ভেঙে গেল। তখন কী ভাববে?", options: [
+        { text: "পরের বার আরও সাবধানে খেলব যাতে না ভাঙে।", score: 4 },
+        { text: "মন খারাপ হবে, তবে বড়দের দিয়ে ঠিক করার চেষ্টা করব।", score: 3 },
+        { text: "খেলনাটা খুব বাজে ছিল বলেই ভেঙে গেল।", score: 2 },
+        { text: "অন্য কারো ওপর দোষ চাপিয়ে দেব।", score: 1 }
+      ]},
+      { emoId: 1, text: "খেলার নিয়ম নিয়ে বন্ধুর সাথে ঝগড়া হলে কী করো?", options: [
+        { text: "সঠিক নিয়মটা শান্তভাবে বুঝে নিই।", score: 4 },
+        { text: "বড় কাউকে জিজ্ঞেস করে নিই কোনটা ঠিক।", score: 3 },
+        { text: "আমি যেটা বলছি সেটাই ঠিক—জেদ ধরে থাকি।", score: 2 },
+        { text: "রাগ করে খেলা ছেড়ে চলে যাই।", score: 1 }
+      ]},
+      { emoId: 2, text: "মেলায় গিয়ে একটা খেলনা খুব পছন্দ হলো, কিন্তু মা বললেন আজকে কেনা যাবে না। কী করবে?", options: [
+        { text: "ঠিক আছে মা, অন্যদিন নেব—বলে হাসিমুখে মেনে নেব।", score: 4 },
+        { text: "একটু মন খারাপ হবে, কিন্তু কান্নাকাটি করব না।", score: 3 },
+        { text: "বারবার ওটা কিনে দেওয়ার জন্য ঘ্যানঘ্যান করব।", score: 2 },
+        { text: "মাটিতে বসে কান্না আর জেদ শুরু করে দেব।", score: 1 }
+      ]},
+      { emoId: 2, text: "টিফিনে তোমার বন্ধুর কাছে খুব দামি খাবার দেখলে কেমন লাগে?", options: [
+        { text: "আমার নিজের টিফিন খেয়েই খুব আনন্দ পাই।", score: 4 },
+        { text: "ভালো লাগে, তবে নিজেরটা নিয়েও খুশি থাকি।", score: 3 },
+        { text: "মনে হয় আমার টিফিনটা ভালো নয়, ওটাই চাই।", score: 2 },
+        { text: "রাগ হয়ে যায় আর নিজের টিফিন খেতে ইচ্ছে করে না।", score: 1 }
+      ]},
+      { emoId: 3, text: "ক্লাসে তোমার বন্ধু তোমার চেয়ে বেশি নম্বর পেলে মনের ভেতর কেমন লাগে?", options: [
+        { text: "খুব খুশি হই আর বন্ধুকে 'শাবাশ' বলি।", score: 4 },
+        { text: "ভালো লাগে, ভাবি আমিও পরের বার ভালো করব।", score: 3 },
+        { text: "ভেতরে একটু হিংসা হয়।", score: 2 },
+        { text: "খুব রাগ হয় আর ওর সাথে খেলতে ইচ্ছে করে না।", score: 1 }
+      ]},
+      { emoId: 3, text: "ছোট ভাই-বোন বা বন্ধু ভুল করে তোমার খাতায় দাগ দিয়ে দিলে কী করো?", options: [
+        { text: "ভুল করে হয়েছে ভেবে শান্তভাবে বুঝিয়ে বলি।", score: 4 },
+        { text: "একটু বিরক্ত হলেও বকা দিই না।", score: 3 },
+        { text: "খুব জোরে চিৎকার করে বকা দিই।", score: 2 },
+        { text: "রাগের মাথায় ওর খাতাও নষ্ট করে দিই।", score: 1 }
+      ]},
+      { emoId: 4, text: "মা তোমার পছন্দের খাবার রান্না করে দিলে তুমি কী করো?", options: [
+        { text: "খুশি হয়ে মাকে জড়িয়ে ধরে ধন্যবাদ বলি।", score: 4 },
+        { text: "খেতে খেতে বলি—খাবারটা ভালো হয়েছে।", score: 3 },
+        { text: "চুপচাপ খেয়ে উঠে পড়ি, কিছু বলি না।", score: 2 },
+        { text: "খাবারে ছোট কোনো খুঁত ধরে বিরক্তি দেখাই।", score: 1 }
+      ]},
+      { emoId: 4, text: "স্কুলে পেন্সিল ভুলে গেলে যে বন্ধু পেন্সিল ধার দেয়, তার প্রতি কেমন ব্যবহার করো?", options: [
+        { text: "কাজ শেষে যত্ন করে ফেরত দিয়ে ধন্যবাদ জানাই।", score: 4 },
+        { text: "ফেরত দিয়ে দিই আর হাসি দিই।", score: 3 },
+        { text: "ফেরত দিতে ভুলে যাই।", score: 2 },
+        { text: "মনে করি বন্ধু তো দেবেই, ধন্যবাদের কী আছে!", score: 1 }
+      ]},
+      { emoId: 5, text: "ক্লাসে স্যার বা ম্যাম প্রশ্ন করলে যদি উত্তরটা ভুল হয়ে যায়, কেমন লাগে?", options: [
+        { text: "ভুল থেকেই শিখব—এই ভেবে স্বাভাবিক থাকি।", score: 4 },
+        { text: "একটু খারাপ লাগে, তবে পরের বার ঠিক বলার চেষ্টা করি।", score: 3 },
+        { text: "খুব লজ্জা লাগে, মাথা নিচু করে বসে থাকি।", score: 2 },
+        { text: "ভয় আর লজ্জায় আর কোনোদিন উত্তর দিতে চাই না।", score: 1 }
+      ]},
+      { emoId: 5, text: "সবার সামনে কবিতা বলতে গিয়ে একটা লাইন ভুলে গেলে কী করবে?", options: [
+        { text: "একটু হেসে মনে করে আবার বলা শুরু করব।", score: 4 },
+        { text: "থেমে গিয়ে আবার চেষ্টা করব।", score: 3 },
+        { text: "লজ্জায় কান লাল হয়ে যাবে আর চুপ করে থাকব।", score: 2 },
+        { text: "কাঁদতে কাঁদতে মঞ্চ থেকে নেমে আসব।", score: 1 }
+      ]},
+      { emoId: 6, text: "রাতের বেলা হঠাৎ কারেন্ট চলে গিয়ে ঘর অন্ধকার হয়ে গেলে কী করো?", options: [
+        { text: "ভয় না পেয়ে শান্ত হয়ে বসে থাকি, আলো এলেই ঠিক হবে।", score: 4 },
+        { text: "একটু ভয় লাগলেও বড়দের ডেকে সাহস পাই।", score: 3 },
+        { text: "খুব ভয় লাগে আর চোখ বন্ধ করে থাকি।", score: 2 },
+        { text: "ভয়ে চিৎকার করে কান্নাকাটি শুরু করি।", score: 1 }
+      ]},
+      { emoId: 6, text: "নতুন স্কুলে বা নতুন কোনো জায়গায় গেলে প্রথম কেমন লাগে?", options: [
+        { text: "নতুন বন্ধু বানানোর জন্য খুব উৎসাহ লাগে।", score: 4 },
+        { text: "প্রথমে একটু ভয় লাগলেও পরে মানিয়ে নিই।", score: 3 },
+        { text: "অচেনা মানুষ দেখে খুব ভয় লাগে।", score: 2 },
+        { text: "মা-বাবাকে ছাড়তে চাই না, বাড়ি ফিরে আসতে চাই।", score: 1 }
+      ]},
+      { emoId: 7, text: "নতুন কোনো গল্পের বই বা মজার ধাঁধা পেলে তোমার কেমন লাগে?", options: [
+        { text: "খুব আগ্রহ নিয়ে সাথে সাথে পড়া শুরু করি।", score: 4 },
+        { text: "সময় পেলে মাঝে মাঝে উল্টেপাল্টে দেখি।", score: 3 },
+        { text: "তেমন ভালো লাগে না, পাশে সরিয়ে রাখি।", score: 2 },
+        { text: "পড়াশোনা বা বই দেখলেই বিরক্তি লাগে।", score: 1 }
+      ]},
+      { emoId: 7, text: "বিকেলে মাঠে গিয়ে বন্ধুদের সাথে খেলতে কেমন লাগে?", options: [
+        { text: "দারুণ লাগে! প্রতিদিন খেলতে খুব ইচ্ছে করে।", score: 4 },
+        { text: "ভালোই লাগে, মাঝে মাঝে খেলতে যাই।", score: 3 },
+        { text: "খেলতে যাওয়ার চেয়ে একা বসে থাকতেই ভালো লাগে।", score: 2 },
+        { text: "কারো সাথেই মিশতে বা খেলতে ভালো লাগে না।", score: 1 }
+      ]},
+      { emoId: 8, text: "পরীক্ষার আগের দিন পড়ার বদলে খেলার কথা মনে এলে কী করো?", options: [
+        { text: "আগে পড়া শেষ করি, তারপর একটু খেলি।", score: 4 },
+        { text: "বড়রা বললে মন দিয়ে পড়তে বসি।", score: 3 },
+        { text: "বই সামনে রেখে খেলার কথাই ভাবতে থাকি।", score: 2 },
+        { text: "পড়া বাদ দিয়ে সারাক্ষণ খেলতে বা ফোন দেখতে চাই।", score: 1 }
+      ]},
+      { emoId: 8, text: "কেউ যদি বলে—'ওই গাছে ভূত আছে', তুমি কী ভাববে?", options: [
+        { text: "ভূত বলে কিছু নেই, এটা শুধু গল্প বা মজা।", score: 4 },
+        { text: "সন্দেহ হবে, বড়দের জিজ্ঞেস করে সত্যিটা জানব।", score: 3 },
+        { text: "সত্যি কি মিথ্যে বুঝতে না পেরে গুলিয়ে ফেলব।", score: 2 },
+        { text: "সত্যি ভেবে খুব ভয় পেয়ে যাব।", score: 1 }
+      ]},
+      { emoId: 9, text: "সাইকেল চালানো বা আঁকা শিখতে গিয়ে বারবার ভুল হলে কী করো?", options: [
+        { text: "চেষ্টা করলে ঠিকই পারব—বলে আবার চেষ্টা করি।", score: 4 },
+        { text: "একটু রেস্ট নিয়ে আবার শুরু করি।", score: 3 },
+        { text: "মনে হয় আমি কোনোদিনই পারব না।", score: 2 },
+        { text: "রাগ করে আর শিখতেই চাই না।", score: 1 }
+      ]},
+      { emoId: 9, text: "সকালে ঘুম থেকে উঠে স্কুল যাওয়ার সময় মন কেমন থাকে?", options: [
+        { text: "খুব ফ্রেশ আর আনন্দ লাগে, নতুন দিন শুরু হবে!", score: 4 },
+        { text: "স্বাভাবিক লাগে, রেডি হয়ে স্কুলে যাই।", score: 3 },
+        { text: "স্কুল যেতে ইচ্ছে করে না, মনমরা লাগে।", score: 2 },
+        { text: "মনে হয় দিনটা খুব বাজে কাটবে।", score: 1 }
+      ]},
+      { emoId: 10, text: "বৃষ্টির দিনে জানালা দিয়ে বাইরে তাকিয়ে থাকলে কেমন লাগে?", options: [
+        { text: "খুব আনন্দ আর মজা লাগে।", score: 4 },
+        { text: "ভালোই লাগে, শান্ত হয়ে বসে থাকি।", score: 3 },
+        { text: "বাইরে যেতে পারছি না ভেবে খুব বিরক্ত লাগে।", score: 2 },
+        { text: "অকারণে খুব মন খারাপ হয়ে যায়।", score: 1 }
+      ]},
+      { emoId: 10, text: "মা-বাবা বা বন্ধুদের সাথে সময় কাটাতে কেমন লাগে?", options: [
+        { text: "খুব সুখী আর নিরাপদ মনে হয়।", score: 4 },
+        { text: "ভালোই লাগে।", score: 3 },
+        { text: "সবার মাঝে থাকলেও মাঝে মাঝে একা লাগে।", score: 2 },
+        { text: "কারো সাথেই ভালো লাগে না, মন খারাপ থাকে।", score: 1 }
+      ]}
+    ];
+
+    // =========================================================================
+    // GROUP B: 11 - 18 YEARS (TEENS)
+    // =========================================================================
+    const teensLevel1Questions = [
+      { emoId: 1, text: "স্কুল বা কলেজের পরীক্ষায় প্রত্যাশার চেয়ে কম নম্বর এলে তোমার প্রথম প্রতিক্রিয়া কী?", options: [
+        { text: "কোথায় ভুল হয়েছে তা খুঁজে বের করে পরের পরীক্ষার প্রস্তুতি নিই।", score: 4 },
+        { text: "প্রথমে মন খারাপ হলেও পরে নিজেকে শুধরে নিই।", score: 3 },
+        { text: "মনে হয় প্রশ্নপত্র খুব কঠিন বা শিক্ষকের দেখায় ভুল ছিল।", score: 2 },
+        { text: "আমার ভাগ্যটাই খারাপ ভেবে পড়াশোনায় মন বসে না।", score: 1 }
+      ]},
+      { emoId: 2, text: "বন্ধুদের সবার কাছে দামি ফোন বা গ্যাজেট আছে, কিন্তু তোমার কাছে নেই—কেমন লাগে?", options: [
+        { text: "আমার যা আছে তা নিয়েই আমি সন্তুষ্ট ও শান্ত থাকি।", score: 4 },
+        { text: "একটু ইচ্ছে হয়, তবে নিজের সীমাবদ্ধতা বুঝি।", score: 3 },
+        { text: "মনের ভেতর অস্থির লাগে আর নিজেকে ছোট মনে হয়।", score: 2 },
+        { text: "বাড়িতে অশান্তি করি আর ওটা না পাওয়া পর্যন্ত শান্তি পাই না।", score: 1 }
+      ]},
+      { emoId: 3, text: "সোশ্যাল মিডিয়ায় কোনো বন্ধুর বড় সাফল্য বা ভালো ছবি দেখলে মনে কী হয়?", options: [
+        { text: "মন থেকে ভালো লাগে এবং সুন্দর কমেন্ট করে উৎসাহ দিই।", score: 4 },
+        { text: "ভালো লাগে, তবে নিজের সাথে একটু তুলনাও চলে আসে।", score: 3 },
+        { text: "বাইরে লাইক দিলেও ভেতরে ভেতরে হিংসা হয়।", score: 2 },
+        { text: "মেজাজ খারাপ হয়ে যায় আর ওই বন্ধুকে এড়িয়ে চলি।", score: 1 }
+      ]},
+      { emoId: 4, text: "মা-বাবা যখন পড়াশোনা বা ভবিষ্যতের জন্য শাসন করেন, তুমি কীভাবে নাও?", options: [
+        { text: "বুঝি তাঁরা আমার ভালোর জন্যই বলছেন, তাঁদের প্রতি কৃতজ্ঞ থাকি।", score: 4 },
+        { text: "তখন একটু রাগ লাগলেও পরে তাঁদের কথা ঠিক মনে হয়।", score: 3 },
+        { text: "মনে হয় তাঁরা আমাকে একদমই বোঝেন না।", score: 2 },
+        { text: "খুব বিরক্ত হই এবং পাল্টা তর্ক করে সম্পর্ক খারাপ করি।", score: 1 }
+      ]},
+      { emoId: 5, text: "গ্রুপ প্রজেক্ট বা ক্লাসে প্রেজেন্টেশন দিতে গিয়ে কথা আটকে গেলে কী করবে?", options: [
+        { text: "স্বাভাবিক থেকে ভুলটা সামলে নিয়ে আত্মবিশ্বাসের সাথে শেষ করব।", score: 4 },
+        { text: "একটু নার্ভাস লাগবে, তবে দ্রুত নিজেকে সামলে নেব।", score: 3 },
+        { text: "সবাই হাসছে ভেবে খুব লজ্জা পাব ও চুপ হয়ে যাব।", score: 2 },
+        { text: "অপমানবোধে এরপর থেকে সবার সামনে কথা বলাই বন্ধ করে দেব।", score: 1 }
+      ]},
+      { emoId: 6, text: "নতুন কোনো প্রতিযোগিতা (বিতর্ক, খেলাধুলা বা অলিম্পিয়াড) এলে তুমি কী করো?", options: [
+        { text: "হারজিত যাই হোক, অভিজ্ঞতার জন্য সাহস করে নাম দিই।", score: 4 },
+        { text: "ভালো প্রস্তুতি থাকলে তবেই অংশ নিই।", score: 3 },
+        { text: "যদি হেরে যাই—এই ভয়ে নাম দিতে ইতস্তত করি।", score: 2 },
+        { text: "ব্যর্থতার ভয়ে কখনোই নতুন কিছুতে অংশ নিই না।", score: 1 }
+      ]},
+      { emoId: 7, text: "নিজের শখ, নতুন স্কিল শেখা বা সৃজনশীল কাজের প্রতি তোমার আগ্রহ কেমন?", options: [
+        { text: "নতুন কিছু শিখতে ও জানতে আমার খুব ভালো লাগে।", score: 4 },
+        { text: "সময় পেলে মাঝে মাঝে চর্চা করি।", score: 3 },
+        { text: "কোনো কিছুতেই তেমন আগ্রহ পাই না, শুধু সময় কাটাই।", score: 2 },
+        { text: "সবকিছুই একঘেয়ে ও বিরক্তিকর মনে হয়।", score: 1 }
+      ]},
+      { emoId: 8, text: "বন্ধুরা যদি পড়া বাদ দিয়ে অযথা সময় নষ্ট করার বা ভুল কাজের প্রস্তাব দেয়, কী করো?", options: [
+        { text: "বাস্তবতা বুঝে স্পষ্টভাবে 'না' বলতে পারি।", score: 4 },
+        { text: "একটু দ্বিধায় পড়লেও শেষ পর্যন্ত নিজেকে সামলে নিই।", score: 3 },
+        { text: "বন্ধুরা রাগ করবে ভেবে না চাইতেও রাজি হয়ে যাই।", score: 2 },
+        { text: "ভালো-মন্দ না ভেবেই ওদের কথায় গা ভাসিয়ে দিই।", score: 1 }
+      ]},
+      { emoId: 9, text: "নিজের ভবিষ্যৎ ক্যারিয়ার ও স্বপ্ন নিয়ে ভাবলে তোমার কেমন অনুভূতি হয়?", options: [
+        { text: "উৎসাহ ও আশা জাগে; মনে হয় পরিশ্রম করলে সফল হবই।", score: 4 },
+        { text: "একটু চিন্তা হয়, তবে ভালো কিছু হবে বলেই বিশ্বাস করি।", score: 3 },
+        { text: "মনে হয় প্রতিযোগিতা অনেক, আমার দ্বারা হয়তো হবে না।", score: 2 },
+        { text: "ভবিষ্যৎ নিয়ে খুব হতাশা ও অন্ধকার দেখতে পাই।", score: 1 }
+      ]},
+      { emoId: 10, text: "পড়াশোনা ও দৈনন্দিন চাপের মাঝে নিজের মন ভালো রাখতে কী করো?", options: [
+        { text: "গান শুনি, হাঁটাহাঁটি করি বা প্রিয়জনের সাথে মন খুলে কথা বলি।", score: 4 },
+        { text: "কিছুক্ষণ বিশ্রাম নিই, এতে মনটা কিছুটা হালকা হয়।", score: 3 },
+        { text: "সারাক্ষণ ফোন স্ক্রল করি কিন্তু তাতেও শান্তি পাই না।", score: 2 },
+        { text: "একা ঘরে চুপচাপ বসে থাকি আর ভেতরে চাপা কষ্ট বয়ে বেড়াই।", score: 1 }
+      ]}
+    ];
+
+    const teensLevel2Questions = [
+      { emoId: 1, text: "কোনো তর্কে যদি বুঝতে পারো তোমার যুক্তিটা আসলে ভুল ছিল, তখন কী করো?", options: [
+        { text: "সত্যটা মেনে নিই এবং নিজের ভুল স্বীকার করতে দ্বিধা করি না।", score: 4 },
+        { text: "প্রথমে একটু অস্বস্তি লাগলেও পরে মেনে নিই।", score: 3 },
+        { text: "মনে মনে বুঝলেও বাইরে সেটা স্বীকার করি না।", score: 2 },
+        { text: "ইগোর কারণে নিজের ভুলটাকেই জোর করে ঠিক প্রমাণ করতে চাই।", score: 1 }
+      ]},
+      { emoId: 1, text: "কারো সম্পর্কে কোনো গুজব শুনলে তোমার আচরণ কেমন হয়?", options: [
+        { text: "সত্যতা যাচাই না করে বিশ্বাস করি না বা ছড়াই না।", score: 4 },
+        { text: "শুনে রাখি, কিন্তু এটা নিয়ে বেশি মাথা ঘামাই না।", score: 3 },
+        { text: "সত্যি ভেবে বন্ধুদের সাথে আলোচনা করি।", score: 2 },
+        { text: "যাচাই না করেই মানুষটি সম্পর্কে খারাপ ধারণা তৈরি করে ফেলি।", score: 1 }
+      ]},
+      { emoId: 2, text: "ইন্টারনেট বা ফোন ছাড়া পুরো একটা দিন কাটাতে হলে তোমার কেমন লাগবে?", options: [
+        { text: "বেশ শান্তি লাগবে; বই পড়ে বা পরিবারের সাথে ভালো কাটবে।", score: 4 },
+        { text: "একটু বোরিং লাগলেও মানিয়ে নিতে পারব।", score: 3 },
+        { text: "খুব অস্থির লাগবে, মনে হবে অনেক কিছু মিস করছি।", score: 2 },
+        { text: "একদমই থাকতে পারব না, মেজাজ খিটখিটে হয়ে যাবে।", score: 1 }
+      ]},
+      { emoId: 2, text: "কোনো লক্ষ্য পূরণ হওয়ার পর তোমার অনুভূতি কেমন থাকে?", options: [
+        { text: "সাফল্যটা উপভোগ করি এবং ভেতরে তৃপ্তি পাই।", score: 4 },
+        { text: "কিছুক্ষণ ভালো লাগে, তারপর পরের কাজের কথা ভাবি।", score: 3 },
+        { text: "মনে হয় আরও ভালো করতে পারতাম, তাই পুরো খুশি হতে পারি না।", score: 2 },
+        { text: "কোনো প্রাপ্তিতেই মন ভরে না, সবসময় অশান্তি কাজ করে।", score: 1 }
+      ]},
+      { emoId: 3, text: "কেউ তোমার সম্পর্কে আড়ালে খারাপ কথা বলেছে শুনলে প্রথম কী করো?", options: [
+        { text: "শান্ত থাকি; প্রয়োজনে ভদ্রভাবে কথা বলে ভুল বোঝাবুঝি মেটাই।", score: 4 },
+        { text: "কষ্ট লাগলেও নিজেকে সামলে নিই এবং এড়িয়ে চলি।", score: 3 },
+        { text: "প্রচণ্ড রাগ হয় এবং সুযোগ পেলে প্রতিশোধ নেওয়ার কথা ভাবি।", score: 2 },
+        { text: "তার সাথে ঝগড়া করি এবং সবার কাছে তার বদনাম করি।", score: 1 }
+      ]},
+      { emoId: 3, text: "যখন কোনো বিষয়ে প্রচণ্ড রাগ ওঠে, তখন নিজেকে কতটা নিয়ন্ত্রণ করতে পারো?", options: [
+        { text: "চুপ থাকি, গভীর শ্বাস নিই এবং শান্ত হয়ে কথা বলি।", score: 4 },
+        { text: "কিছুক্ষণ রাগ থাকে, তবে বড় কোনো ক্ষতি করি না।", score: 3 },
+        { text: "রাগের মাথায় খারাপ কথা বলে ফেলি, পরে আফসোস হয়।", score: 2 },
+        { text: "নিজের ওপর কোনো নিয়ন্ত্রণ থাকে না, চিৎকার বা ভাঙচুর করি।", score: 1 }
+      ]},
+      { emoId: 4, text: "কোনো শিক্ষক বা বড় ভাই/বোন তোমাকে কঠিন সময়ে সাহায্য করলে কী মনে রাখো?", options: [
+        { text: "তাঁদের অবদান আজীবন মনে রাখি ও শ্রদ্ধা করি।", score: 4 },
+        { text: "ধন্যবাদ জানাই এবং ভালো সম্পর্ক বজায় রাখি।", score: 3 },
+        { text: "কাজ হয়ে গেলে ধীরে ধীরে যোগাযোগ কমে যায়।", score: 2 },
+        { text: "মনে হয় ওটা তো তাঁদেরই দায়িত্ব ছিল, বিশেষ কিছু নয়।", score: 1 }
+      ]},
+      { emoId: 4, text: "প্রতিদিন ঘুমোতে যাওয়ার আগে দিনের ভালো ঘটনাগুলোর কথা কি মনে পড়ে?", options: [
+        { text: "হ্যাঁ, ছোট ভালো ঘটনাগুলোর জন্যও কৃতজ্ঞতা বোধ করি।", score: 4 },
+        { text: "মাঝে মাঝে ভালো মুহূর্তগুলোর কথা ভেবে ভালো লাগে।", score: 3 },
+        { text: "ভালোর চেয়ে দিনের খারাপ ঘটনাগুলোই বেশি মনে পড়ে।", score: 2 },
+        { text: "আমার জীবনে ভালো কিছুই ঘটে না বলে মনে হয়।", score: 1 }
+      ]},
+      { emoId: 5, text: "নিজের চেহারা, পোশাক বা কথা বলার ধরন নিয়ে অন্য কেউ মজা করলে কেমন লাগে?", options: [
+        { text: "আমি যেমন আছি তাতেই স্বাচ্ছন্দ্য; অন্যের কথায় আত্মসম্মান হারাই না।", score: 4 },
+        { text: "একটু খারাপ লাগে, তবে দ্রুত ভুলে যাই।", score: 3 },
+        { text: "নিজেকে নিয়ে খুব হীনমন্যতা ও লজ্জা বোধ করি।", score: 2 },
+        { text: "মানুষের সামনে যেতে ভয় ও লজ্জা লাগে।", score: 1 }
+      ]},
+      { emoId: 5, text: "বন্ধুদের গ্রুপে তোমার মতামত অন্যদের চেয়ে আলাদা হলে কী করো?", options: [
+        { text: "ভদ্রভাবে কিন্তু আত্মবিশ্বাসের সাথে নিজের মত প্রকাশ করি।", score: 4 },
+        { text: "একটু দ্বিধা থাকলেও প্রয়োজনে নিজের কথা বলি।", score: 3 },
+        { text: "সবাই কী ভাববে এই সংকোচে চুপ করে থাকি।", score: 2 },
+        { text: "নিজের মত চেপে রেখে অন্যদের কথায় সায় দিই।", score: 1 }
+      ]},
+      { emoId: 6, text: "বড় কোনো পরীক্ষার আগে বা গুরুত্বপূর্ণ দিনের আগের রাতে তোমার কেমন লাগে?", options: [
+        { text: "প্রস্তুতি নিয়ে আত্মবিশ্বাসী থাকি ও শান্তভাবে ঘুমোই।", score: 4 },
+        { text: "একটু টেনশন হয়, তবে নিজেকে শান্ত করতে পারি।", score: 3 },
+        { text: "ভয়ে বুক ধড়ফড় করে এবং পড়া সব ভুলে যাব মনে হয়।", score: 2 },
+        { text: "প্রচণ্ড আতঙ্কে অসুস্থ বোধ করি ও ঘুম আসে না।", score: 1 }
+      ]},
+      { emoId: 6, text: "অজানা কোনো সমস্যা সামনে এলে প্রথম কী ভাবো?", options: [
+        { text: "সমাধানের পথ ঠিকই বের হবে—সাহস করে মোকাবিলা করি।", score: 4 },
+        { text: "বড়দের সাহায্য নিয়ে সমাধানের চেষ্টা করি।", score: 3 },
+        { text: "সমস্যাটা বড় হয়ে যাবে ভেবে ভয় পেয়ে যাই।", score: 2 },
+        { text: "ভয়ে পালিয়ে যেতে বা এড়িয়ে যেতে চাই।", score: 1 }
+      ]},
+      { emoId: 7, text: "নতুন কোনো বিষয় (যেমন—কোডিং, সংগীত, খেলা বা ভাষা) শেখার সুযোগ পেলে কী করো?", options: [
+        { text: "খুব আগ্রহ নিয়ে শেখা শুরু করি।", score: 4 },
+        { text: "সময় থাকলে একটু চেষ্টা করে দেখি।", score: 3 },
+        { text: "শুরু করলেও দু-দিন পর আগ্রহ হারিয়ে ফেলি।", score: 2 },
+        { text: "নতুন কিছু শেখার কোনো ইচ্ছেই হয় না।", score: 1 }
+      ]},
+      { emoId: 7, text: "চারপাশের মানুষ ও বন্ধুদের সাথে মিশতে তোমার কেমন লাগে?", options: [
+        { text: "নতুন ও পুরনো বন্ধুদের সাথে আড্ডা দিতে ও মিশতে ভালো লাগে।", score: 4 },
+        { text: "নির্দিষ্ট কয়েকজনের সাথে মিশতে ভালো লাগে।", score: 3 },
+        { text: "বেশিরভাগ মানুষকে বিরক্তিকর মনে হয়।", score: 2 },
+        { text: "মানুষের ওপর বিতৃষ্ণা চলে এসেছে, একা থাকতেই চাই।", score: 1 }
+      ]},
+      { emoId: 8, text: "সময় ব্যবস্থাপনা (পড়া, ঘুম, বিনোদন) তুমি কীভাবে সামলাও?", options: [
+        { text: "বাস্তবসম্মত রুটিন মেনে সবকিছুর ভারসাম্য রাখার চেষ্টা করি।", score: 4 },
+        { text: "মাঝে মাঝে এলোমেলো হলেও আবার ঠিক করে নিই।", score: 3 },
+        { text: "কোনটা আগে করব আর কোনটা পরে—তা নিয়ে বিভ্রান্ত থাকি।", score: 2 },
+        { text: "কোনো পরিকল্পনা নেই, অগোছালোভাবে দিন কাটে।", score: 1 }
+      ]},
+      { emoId: 8, text: "অনলাইনে খুব আকর্ষণীয় কোনো অফার বা শর্টকাট সাফল্যের ভিডিও দেখলে কী করো?", options: [
+        { text: "যুক্তি ও বাস্তবতা দিয়ে যাচাই করি; অবাস্তব হলে এড়িয়ে যাই।", score: 4 },
+        { text: "একটু কৌতূহল হলেও অভিজ্ঞ কারো মতামত নিই।", score: 3 },
+        { text: "সত্যি কি না বুঝতে না পেরে দ্বিধায় পড়ে যাই।", score: 2 },
+        { text: "বাস্তবতা না ভেবেই বিশ্বাস করে ফেলি।", score: 1 }
+      ]},
+      { emoId: 9, text: "পরপর কয়েকবার চেষ্টা করেও কোনো কাজে সফল না হলে নিজেকে কী বলো?", options: [
+        { text: "ব্যর্থতা মানেই শেষ নয়; নতুন উপায়ে আবার চেষ্টা করব।", score: 4 },
+        { text: "মন খারাপ হলেও একটু বিরতি নিয়ে আবার শুরু করি।", score: 3 },
+        { text: "মনে হয় আমার যোগ্যতা কম, তাই পারছি না।", score: 2 },
+        { text: "পুরোপুরি ভেঙে পড়ি এবং চেষ্টা করা ছেড়ে দিই।", score: 1 }
+      ]},
+      { emoId: 9, text: "নিজের আগামী ৫ বছর পরের জীবন নিয়ে ভাবলে কেমন লাগে?", options: [
+        { text: "খুবই আশাবাদী ও ইতিবাচক ছবি দেখতে পাই।", score: 4 },
+        { text: "মোটামুটি ভালো কিছু হবে বলে আশা করি।", score: 3 },
+        { text: "তেমন কোনো স্বপ্ন বা উৎসাহ কাজ করে না।", score: 2 },
+        { text: "ভীষণ হতাশা ও অনিশ্চয়তা বোধ করি।", score: 1 }
+      ]},
+      { emoId: 10, text: "সপ্তাহের সাধারণ দিনগুলোতে তোমার মনের ভেতরের অবস্থা কেমন থাকে?", options: [
+        { text: "বেশিরভাগ সময় হালকা, আনন্দিত ও প্রাণবন্ত থাকি।", score: 4 },
+        { text: "স্বাভাবিক থাকি, মাঝে মাঝে একটু মন খারাপ হয়।", score: 3 },
+        { text: "প্রায়ই অকারণে মন ভারী হয়ে থাকে।", score: 2 },
+        { text: "ভেতরে সবসময় এক ধরনের শূন্যতা ও বিষণ্ণতা কাজ করে।", score: 1 }
+      ]},
+      { emoId: 10, text: "ছোটখাটো ভালো মুহূর্ত (যেমন—প্রিয় গান, বন্ধুদের হাসি, বিকেলের বাতাস) তোমাকে কতটা আনন্দ দেয়?", options: [
+        { text: "খুব আনন্দ দেয়, মনটা ফুরফুরে হয়ে যায়।", score: 4 },
+        { text: "ভালো লাগে, তবে সবসময় খেয়াল করা হয় না।", score: 3 },
+        { text: "আগে ভালো লাগত, এখন তেমন অনুভূতি হয় না।", score: 2 },
+        { text: "কোনো কিছুতেই আর আনন্দ খুঁজে পাই না।", score: 1 }
+      ]}
+    ];
+
+    // ==================== CONFIG & METADATA ====================
+    const appConfig = {
+      kids: {
+        label: "৫ – ১০ বছর (জুনিয়র গ্রুপ)",
+        levels: {
+          1: {
+            badge: "লেভেল ১",
+            count: "১০টি প্রশ্ন + গল্প",
+            title: "গল্পের আয়না (পিকুর দিন)",
+            desc: "ছোট্ট পিকুর গল্পটি পড়ে বা অডিওতে শুনে মজার ১০টি প্রশ্নের মাধ্যমে আবেগ যাচাই।",
+            questions: kidsLevel1Questions,
+            hasStory: true,
+            color: "amber"
+          },
+          2: {
+            badge: "লেভেল ২",
+            count: "২০টি প্রশ্ন",
+            title: "মনের গভীরতা",
+            desc: "খেলাধুলা, স্কুল ও পরিবারের ২০টি মজার পরিস্থিতিভিত্তিক প্রশ্নের মাধ্যমে ১০টি আবেগের গভীর বিশ্লেষণ।",
+            questions: kidsLevel2Questions,
+            hasStory: false,
+            color: "indigo"
+          }
+        }
+      },
+      teens: {
+        label: "১১ – ১৮ বছর (কিশোর গ্রুপ)",
+        levels: {
+          1: {
+            badge: "লেভেল ১",
+            count: "১০টি প্রশ্ন",
+            title: "বাস্তব প্রতিক্রিয়া",
+            desc: "স্কুল-কলেজ, বন্ধু, পরিবার ও সোশ্যাল মিডিয়ার ১০টি বাস্তব ঘটনায় তোমার তাৎক্ষণিক প্রতিক্রিয়া যাচাই।",
+            questions: teensLevel1Questions,
+            hasStory: false,
+            color: "emerald"
+          },
+          2: {
+            badge: "লেভেল ২",
+            count: "২০টি প্রশ্ন",
+            title: "মনের গভীরতা",
+            desc: "২০টি কৌশলমূলক ও মানসিক পরিস্থিতিভিত্তিক প্রশ্নের মাধ্যমে ১০টি আবেগের গভীর বিশ্লেষণ।",
+            questions: teensLevel2Questions,
+            hasStory: false,
+            color: "indigo"
+          }
+        }
+      }
+    };
+
+    // ==================== STATE ====================
+    let activeAgeGroup = "kids";
+    let activeLevel = 1;
+    let userName = "";
+    let userPasscode = "";
+    let currentQIdx = 0;
+    let selectedOptionIdx = null;
+    let userScores = [];
+    let timerInterval = null;
+    let timeLeft = 120;
+    let lastResultData = null;
+
+    // ==================== HELPERS ====================
+    function toBn(n) {
+      const d = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      return String(n).replace(/\d/g, x => d[x]);
+    }
+
+    function showView(viewId) {
+      stopTTS();
+      clearInterval(timerInterval);
+      ["welcome", "home", "auth", "story", "quiz", "result"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add("hidden");
+      });
+      document.getElementById(`view-${viewId}`).classList.remove("hidden");
+      if (viewId === "home") selectAgeGroup(activeAgeGroup);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== AGE GROUP & LEVEL RENDERING ====================
+    function selectAgeGroup(group) {
+      activeAgeGroup = group;
+      const tabKids = document.getElementById("tab-kids");
+      const tabTeens = document.getElementById("tab-teens");
+
+      if (group === "kids") {
+        tabKids.className = "py-3.5 px-4 rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-950 font-bold text-sm sm:text-base transition flex flex-col items-center shadow-sm";
+        tabTeens.className = "py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 font-bold text-sm sm:text-base transition flex flex-col items-center";
+      } else {
+        tabTeens.className = "py-3.5 px-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-indigo-950 font-bold text-sm sm:text-base transition flex flex-col items-center shadow-sm";
+        tabKids.className = "py-3.5 px-4 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 font-bold text-sm sm:text-base transition flex flex-col items-center";
+      }
+
+      const levels = appConfig[group].levels;
+      const container = document.getElementById("level-cards");
+      container.innerHTML = [1, 2].map(lvlNum => {
+        const l = levels[lvlNum];
+        const badgeBg = l.color === "amber" ? "bg-amber-100 text-amber-800" : l.color === "emerald" ? "bg-emerald-100 text-emerald-800" : "bg-indigo-100 text-indigo-800";
+        const hoverBorder = l.color === "amber" ? "hover:border-amber-400 hover:bg-amber-50/60" : l.color === "emerald" ? "hover:border-emerald-400 hover:bg-emerald-50/60" : "hover:border-indigo-400 hover:bg-indigo-50/60";
+        return `
+          <div onclick="openAuthModal(${lvlNum})" class="group cursor-pointer bg-slate-50 ${hoverBorder} border border-slate-200 rounded-2xl p-5 transition shadow-sm">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-bold ${badgeBg} px-2.5 py-1 rounded-full">${l.badge}</span>
+              <span class="text-xs font-semibold text-slate-500">${l.count}</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-700">${l.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">${l.desc}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== AUTH FLOW ====================
+    function openAuthModal(level) {
+      activeLevel = level;
+      const cfg = appConfig[activeAgeGroup];
+      const lvl = cfg.levels[level];
+      document.getElementById("auth-age-badge").textContent = cfg.label;
+      document.getElementById("auth-level-badge").textContent = lvl.badge;
+      document.getElementById("auth-level-title").textContent = lvl.title;
+      document.getElementById("auth-error").classList.add("hidden");
+      showView("auth");
+    }
+
+    function proceedFromAuth() {
+      const nameVal = document.getElementById("input-name").value.trim();
+      const passVal = document.getElementById("input-passcode").value.trim();
+      if (!nameVal || !passVal) {
+        document.getElementById("auth-error").classList.remove("hidden");
+        return;
+      }
+      userName = nameVal;
+      userPasscode = passVal;
+      currentQIdx = 0;
+      userScores = [];
+
+      if (appConfig[activeAgeGroup].levels[activeLevel].hasStory) {
+        showView("story");
+      } else {
+        startQuizNow();
+      }
+    }
+
+    // ==================== QUIZ ENGINE & TIMER ====================
+    function startQuizNow() {
+      showView("quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearInterval(timerInterval);
+      const lvl = appConfig[activeAgeGroup].levels[activeLevel];
+      const qList = lvl.questions;
+      const q = qList[currentQIdx];
+      selectedOptionIdx = null;
+
+      document.getElementById("quiz-level-name").textContent = `${lvl.badge}: ${lvl.title}`;
+      document.getElementById("quiz-counter").textContent = `প্রশ্ন ${toBn(currentQIdx + 1)} / ${toBn(qList.length)}`;
+      document.getElementById("quiz-progress").style.width = `${Math.round(((currentQIdx + 1) / qList.length) * 100)}%`;
+      document.getElementById("quiz-question").textContent = q.text;
+
+      const optBox = document.getElementById("quiz-options");
+      optBox.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-indigo-400 hover:bg-indigo-50/60 text-sm sm:text-base transition";
+        btn.textContent = opt.text;
+        btn.onclick = () => selectOption(idx, btn);
+        optBox.appendChild(btn);
+      });
+
+      document.getElementById("quiz-next-btn").textContent =
+        currentQIdx === qList.length - 1 ? "ফলাফল দেখুন →" : "পরবর্তী প্রশ্ন →";
+
+      startQuestionTimer();
+    }
+
+    function selectOption(idx, btnEl) {
+      selectedOptionIdx = idx;
+      document.querySelectorAll(".opt-btn").forEach(b => {
+        b.classList.remove("border-indigo-600", "bg-indigo-50", "font-bold", "text-indigo-900");
+        b.classList.add("border-slate-200", "bg-slate-50");
+      });
+      btnEl.classList.remove("border-slate-200", "bg-slate-50");
+      btnEl.classList.add("border-indigo-600", "bg-indigo-50", "font-bold", "text-indigo-900");
+    }
+
+    function startQuestionTimer() {
+      timeLeft = 120;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          const q = appConfig[activeAgeGroup].levels[activeLevel].questions[currentQIdx];
+          userScores.push({ emoId: q.emoId, score: 0, timedOut: true });
+          advanceQuiz();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timer-display");
+      const box = document.getElementById("timer-box");
+      const mins = Math.floor(timeLeft / 60);
+      const secs = String(timeLeft % 60).padStart(2, "0");
+      display.textContent = `${toBn(mins)}:${toBn(secs)} মিনিট`;
+      if (timeLeft <= 10) {
+        box.classList.add("bg-red-600", "text-white", "border-red-600");
+        box.classList.remove("bg-red-50", "text-red-700");
+      } else {
+        box.classList.remove("bg-red-600", "text-white", "border-red-600");
+        box.classList.add("bg-red-50", "text-red-700");
+      }
+    }
+
+    function submitAnswer() {
+      if (selectedOptionIdx === null) {
+        alert("অনুগ্রহ করে একটি উত্তর নির্বাচন করো (স্কিপ করার অপশন নেই)।");
+        return;
+      }
+      clearInterval(timerInterval);
+      const q = appConfig[activeAgeGroup].levels[activeLevel].questions[currentQIdx];
+      userScores.push({ emoId: q.emoId, score: q.options[selectedOptionIdx].score, timedOut: false });
+      advanceQuiz();
+    }
+
+    function advanceQuiz() {
+      const qList = appConfig[activeAgeGroup].levels[activeLevel].questions;
+      if (currentQIdx < qList.length - 1) {
+        currentQIdx++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // ==================== RESULTS ====================
+    function showResults() {
+      showView("result");
+
+      const cfg = appConfig[activeAgeGroup];
+      const lvl = cfg.levels[activeLevel];
+      const now = new Date();
+      const timestamp = now.toLocaleString("bn-BD", {
+        year: "numeric", month: "long", day: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: true
+      });
+
+      document.getElementById("res-level-title").textContent = `${lvl.badge}: ${lvl.title}`;
+      document.getElementById("res-age-group").textContent = cfg.label;
+      document.getElementById("res-name").textContent = userName;
+      document.getElementById("res-passcode").textContent = userPasscode;
+      document.getElementById("res-timestamp").textContent = timestamp;
+
+      const emoSum = {};
+      const emoMax = {};
+      emotions.forEach(e => { emoSum[e.id] = 0; emoMax[e.id] = 0; });
+
+      let timeoutCount = 0;
+      userScores.forEach(s => {
+        emoSum[s.emoId] += s.score;
+        emoMax[s.emoId] += 4;
+        if (s.timedOut) timeoutCount++;
+      });
+
+      const results = emotions.map(e => {
+        const pct = emoMax[e.id] > 0 ? Math.round((emoSum[e.id] / emoMax[e.id]) * 100) : 0;
+        return { ...e, pct };
+      });
+
+      const avgPct = Math.round(results.reduce((a, b) => a + b.pct, 0) / results.length);
+      document.getElementById("res-percent").textContent = `${toBn(avgPct)}%`;
+
+      let status = "";
+      if (avgPct >= 80) status = "দারুণ! তোমার মানসিক ভারসাম্য ও ইতিবাচক শক্তি খুব সুন্দর।";
+      else if (avgPct >= 60) status = "ভালো ভারসাম্য! কয়েকটি আবেগে একটু যত্ন নিলে আরও চমৎকার হবে।";
+      else if (avgPct >= 40) status = "মাঝারি ভারসাম্য—ইতিবাচক অভ্যাস ও মা-বাবার সাথে খোলামেলা কথা বলা জরুরি।";
+      else status = "মনে চাপ বা অস্থিরতা বেশি; বড়দের সাথে কথা বলো এবং নিজের যত্ন নাও।";
+      document.getElementById("res-status").textContent = status;
+
+      const timeoutEl = document.getElementById("res-timeout-note");
+      if (timeoutCount > 0) {
+        timeoutEl.textContent = `নোট: ${toBn(timeoutCount)}টি প্রশ্নে ২ মিনিট সময় শেষ হওয়ায় ০ নম্বর যুক্ত হয়েছে।`;
+        timeoutEl.classList.remove("hidden");
+      } else {
+        timeoutEl.classList.add("hidden");
+      }
+
+      const desc = [...results].sort((a, b) => b.pct - a.pct);
+      const asc = [...results].sort((a, b) => a.pct - b.pct);
+
+      document.getElementById("res-strengths").innerHTML = desc.slice(0, 2)
+        .map(r => `<li><strong>${r.pos}</strong> (${toBn(r.pct)}%)</li>`).join("");
+      document.getElementById("res-focus").innerHTML = asc.slice(0, 2)
+        .map(r => `<li><strong>${r.neg}</strong> (ইতিবাচক: ${toBn(r.pct)}%)</li>`).join("");
+
+      document.getElementById("res-details").innerHTML = results.map(r => {
+        const barColor = r.pct >= 75 ? "bg-emerald-500" : r.pct >= 50 ? "bg-amber-500" : "bg-red-500";
+        const txtColor = r.pct >= 75 ? "text-emerald-700" : r.pct >= 50 ? "text-amber-700" : "text-red-700";
+        return `
+          <div class="border border-slate-200 rounded-xl p-4 bg-white shadow-sm">
+            <div class="flex justify-between font-bold text-sm mb-1.5">
+              <span>${toBn(r.id)}. ${r.pos}</span>
+              <span class="${txtColor}">${toBn(r.pct)}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-red-100 rounded-full overflow-hidden mb-2">
+              <div class="${barColor} h-full rounded-full" style="width:${r.pct}%"></div>
+            </div>
+            <p class="text-xs text-slate-600">
+              <strong>বিপরীত আবেগ:</strong> ${r.neg}<br>
+              <strong>পরামর্শ:</strong> ${r.advice}
+            </p>
+          </div>
+        `;
+      }).join("");
+
+      lastResultData = {
+        ageLabel: cfg.label,
+        levelTitle: `${lvl.badge}: ${lvl.title}`,
+        name: userName,
+        passcode: userPasscode,
+        timestamp,
+        avgPct,
+        status,
+        timeoutCount,
+        results,
+        desc,
+        asc
+      };
+    }
+
+    function buildShareText() {
+      const d = lastResultData;
+      let txt = `চক্রধাম — কসমিক হিলিং স্টেশন\nমাইন্ড ওয়েভ জুনিয়র টেস্ট\n`;
+      txt += `বয়স গ্রুপ: ${d.ageLabel}\nলেভেল: ${d.levelTitle}\n`;
+      txt += `------------------------\n`;
+      txt += `নাম: ${d.name}\nপাসকোড: ${d.passcode}\nসময়: ${d.timestamp}\n`;
+      txt += `সামগ্রিক ভারসাম্য: ${d.avgPct}%\nমূল্যায়ন: ${d.status}\n`;
+      if (d.timeoutCount > 0) txt += `(সময় শেষ হওয়ায় ০ নম্বর: ${d.timeoutCount}টি প্রশ্ন)\n`;
+      txt += `\n১০টি আবেগের স্কোর:\n`;
+      d.results.forEach(r => {
+        txt += `${r.id}. ${r.pos}: ${r.pct}%\n`;
+      });
+      return txt;
+    }
+
+    function copyResultText() {
+      navigator.clipboard.writeText(buildShareText()).then(() => {
+        const toast = document.getElementById("copy-toast");
+        toast.textContent = "ফলাফল সফলভাবে কপি করা হয়েছে!";
+        setTimeout(() => toast.textContent = "", 3000);
+      });
+    }
+
+    function shareWhatsApp() {
+      const url = `https://wa.me/?text=${encodeURIComponent(buildShareText())}`;
+      window.open(url, "_blank");
+    }
+
+    // ==================== MOBILE TTS ====================
+    let voices = [];
+    if ("speechSynthesis" in window) {
+      voices = window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => { voices = window.speechSynthesis.getVoices(); };
+    }
+
+    function speakRaw(text, isStory = false) {
+      if (!("speechSynthesis" in window)) {
+        alert("আপনার ব্রাউজারে অডিও শোনানোর সুবিধা (TTS) সমর্থিত নয়।");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      if (voices.length === 0) voices = window.speechSynthesis.getVoices();
+      const bnVoice = voices.find(v => v.lang.toLowerCase().startsWith("bn"));
+      if (bnVoice) { utter.voice = bnVoice; utter.lang = bnVoice.lang; }
+      else { utter.lang = "bn-IN"; }
+      utter.rate = 0.95;
+
+      if (isStory) {
+        utter.onstart = () => {
+          document.getElementById("play-story-btn").classList.add("hidden");
+          document.getElementById("stop-story-btn").classList.remove("hidden");
+          document.getElementById("tts-status").textContent = "গল্পটি শোনানো হচ্ছে...";
+        };
+        utter.onend = utter.onerror = () => {
+          document.getElementById("play-story-btn").classList.remove("hidden");
+          document.getElementById("stop-story-btn").classList.add("hidden");
+          document.getElementById("tts-status").textContent = "";
+        };
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakStory() {
+      speakRaw(document.getElementById("story-text").innerText, true);
+    }
+
+    function speakResult() {
+      if (!lastResultData) return;
+      const d = lastResultData;
+      const msg = `${d.name}, তোমার ${d.levelTitle} এর সামগ্রিক মানসিক ভারসাম্য ${d.avgPct} শতাংশ। ${d.status} তোমার সবচেয়ে শক্তিশালী দিক হলো ${d.desc[0].pos}। আর যে বিষয়ে যত্ন নেওয়া প্রয়োজন, তা হলো ${d.asc[0].neg}।`;
+      speakRaw(msg, false);
+    }
+
+    function stopTTS() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("play-story-btn")?.classList.remove("hidden");
+      document.getElementById("stop-story-btn")?.classList.add("hidden");
+      if (document.getElementById("tts-status")) document.getElementById("tts-status").textContent = "";
+    }
+  </script>
+</body>
+</html>
