@@ -1,17 +1,17 @@
 SiteTitle: Chakra EduPlayer
-SiteSubtitle: সহজ ভাষায় অনলাইন শিক্ষা
+SiteSubtitle: সহজ ভিডিও শিক্ষা
 PlayerFile: player.html
 
 ====================================
 
 [Video]
-Title: অধ্যায় ১: প্রাথমিক পরিচিতি ও মূল ধারণা
-Category: লেভেল ১
-Thumbnail:
-Duration: 12:30
-Author: Chakra Academy
-Meta: ক্লাস ০১ • নতুন
-File: data.txt
+Title: আশার আলো : আশা ভোঁসলের প্রতি শ্রদধাঞ্জলি 
+Category: সঙ্গীত জগত
+Thumbnail:ashajpeg
+Duration: 15:00
+Author: NABENDU DEBNATH 
+Meta: বলিউড • পুরানো দিনের গান
+File: asha.txt
 
 [Video]
 Title: অধ্যায় ২: প্র্যাকটিক্যাল অনুশীলন ও নিয়মাবলী
