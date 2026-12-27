@@ -7,7 +7,7 @@ PlayerFile: player.html
 [Video]
 Title: আশার আলো : আশা ভোঁসলের প্রতি শ্রদধাঞ্জলি 
 Category: সঙ্গীত জগত
-Thumbnail:ashajpeg
+Thumbnail:asha.jpeg
 Duration: 15:00
 Author: NABENDU DEBNATH 
 Meta: বলিউড • পুরানো দিনের গান
