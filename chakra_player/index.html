@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chakra EduPlayer - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* স্ক্রলবার হাইড করার জন্য (ক্যাটাগরি বারের জন্য) */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-gray-950 text-white font-sans min-h-screen flex flex-col selection:bg-teal-600 selection:text-white">
+
+    <!-- Top Navbar (YouTube Style) -->
+    <header class="sticky top-0 z-50 bg-gray-950/95 backdrop-blur-md border-b border-gray-800 px-4 md:px-8 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            
+            <!-- Brand Logo & Name -->
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+                <a href="index.html" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 bg-teal-600 rounded-xl flex items-center justify-center shadow-[0_0_15px_rgba(13,148,136,0.5)] group-hover:bg-teal-500 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 id="site-title" class="text-xl font-bold tracking-tight text-white leading-none">Chakra EduPlayer</h1>
+                        <p id="site-subtitle" class="text-[11px] text-teal-400 mt-0.5">অনলাইন ক্লাস প্ল্যাটফর্ম</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="relative w-full sm:max-w-md">
+                <input type="text" id="search-input" placeholder="ক্লাস বা টপিক খুঁজুন..." 
+                    class="w-full bg-gray-900 border border-gray-800 focus:border-teal-500 rounded-full py-2 pl-4 pr-11 text-sm text-white placeholder-gray-400 outline-none transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Pills Bar -->
+    <div class="sticky top-[105px] sm:top-[65px] z-40 bg-gray-950/90 backdrop-blur-md border-b border-gray-800/60 py-3 px-4 md:px-8">
+        <div id="category-bar" class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <!-- Categories will be auto-generated here -->
+        </div>
+    </div>
+
+    <!-- Main Video Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 py-6">
+        
+        <!-- Loading / Error State -->
+        <div id="status-msg" class="text-center py-20 text-teal-400 animate-pulse text-lg">
+            ক্লাসের তালিকা লোড হচ্ছে...
+        </div>
+
+        <!-- Grid Container -->
+        <div id="video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 hidden">
+            <!-- Video Cards will be injected here -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="empty-msg" class="hidden text-center py-20">
+            <p class="text-gray-400 text-lg">কোনো ক্লাস পাওয়া যায়নি!</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-900 py-5 text-center text-xs text-gray-500">
+        &copy; <span id="year"></span> <span id="footer-title">Chakra EduPlayer</span>. সর্বস্বত্ব সংরক্ষিত।
+    </footer>
+
+    <script>
+        document.getElementById('year').innerText = new Date().getFullYear();
+
+        let playerPage = 'player.html';
+        let allVideos = [];
+        let activeCategory = 'সবগুলো';
+
+        // --- Parser for home.txt ---
+        function parseHomeData(text) {
+            const lines = text.split('\n');
+            let videos = [];
+            let currVideo = null;
+
+            lines.forEach(line => {
+                line = line.trim();
+                if (!line || line.startsWith('-') || line.startsWith('=') || line.startsWith('#')) return;
+
+                if (line.startsWith('SiteTitle:')) {
+                    const title = line.substring(10).trim();
+                    document.getElementById('site-title').innerText = title;
+                    document.getElementById('footer-title').innerText = title;
+                    document.title = title + ' - Home';
+                }
+                else if (line.startsWith('SiteSubtitle:')) {
+                    document.getElementById('site-subtitle').innerText = line.substring(13).trim();
+                }
+                else if (line.startsWith('PlayerFile:')) {
+                    playerPage = line.substring(11).trim();
+                }
+                else if (line === '[Video]') {
+                    currVideo = {
+                        title: 'শিরোনামহীন ক্লাস',
+                        category: 'সাধারণ',
+                        thumbnail: '',
+                        duration: '',
+                        author: 'Chakra EduPlayer',
+                        meta: '',
+                        file: 'data.txt'
+                    };
+                    videos.push(currVideo);
+                }
+                else if (currVideo) {
+                    const colonIdx = line.indexOf(':');
+                    if (colonIdx > -1) {
+                        const key = line.substring(0, colonIdx).trim().toLowerCase();
+                        const val = line.substring(colonIdx + 1).trim();
+                        currVideo[key] = val;
+                    }
+                }
+            });
+            return videos;
+        }
+
+        // --- Render Categories ---
+        function renderCategories() {
+            const catBar = document.getElementById('category-bar');
+            const categories = ['সবগুলো', ...new Set(allVideos.map(v => v.category).filter(Boolean))];
+            
+            catBar.innerHTML = '';
+            categories.forEach(cat => {
+                const btn = document.createElement('button');
+                const isActive = cat === activeCategory;
+                btn.innerText = cat;
+                btn.className = `px-4 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition cursor-pointer ${
+                    isActive 
+                    ? 'bg-teal-600 text-white shadow-[0_0_12px_rgba(13,148,136,0.4)]' 
+                    : 'bg-gray-900 text-gray-300 hover:bg-gray-800 border border-gray-800'
+                }`;
+                btn.onclick = () => {
+                    activeCategory = cat;
+                    renderCategories();
+                    renderVideos();
+                };
+                catBar.appendChild(btn);
+            });
+        }
+
+        // --- Render Video Grid ---
+        function renderVideos() {
+            const grid = document.getElementById('video-grid');
+            const emptyMsg = document.getElementById('empty-msg');
+            const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+
+            const filtered = allVideos.filter(v => {
+                const matchCat = activeCategory === 'সবগুলো' || v.category === activeCategory;
+                const matchSearch = v.title.toLowerCase().includes(searchTerm) || 
+                                    v.category.toLowerCase().includes(searchTerm) || 
+                                    v.author.toLowerCase().includes(searchTerm);
+                return matchCat && matchSearch;
+            });
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            grid.classList.remove('hidden');
+
+            filtered.forEach(video => {
+                const card = document.createElement('a');
+                card.href = `${playerPage}?file=${encodeURIComponent(video.file)}`;
+                card.className = 'group flex flex-col bg-gray-900/60 hover:bg-gray-900 border border-gray-800/80 hover:border-teal-600/50 rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-lg';
+
+                // Thumbnail HTML (with fallback if no image)
+                const thumbHtml = video.thumbnail 
+                    ? `<img src="${video.thumbnail}" alt="${video.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">`
+                    : `<div class="w-full h-full bg-gradient-to-br from-gray-800 to-gray-950 flex items-center justify-center">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-teal-600/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                           </svg>
+                       </div>`;
+
+                card.innerHTML = `
+                    <!-- 16:9 Thumbnail -->
+                    <div class="relative aspect-video w-full bg-black overflow-hidden">
+                        ${thumbHtml}
+                        
+                        <!-- Hover Play Overlay -->
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="w-12 h-12 bg-teal-600/90 rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(13,148,136,0.7)] transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Category Badge -->
+                        ${video.category ? `<span class="absolute top-2 left-2 bg-black/75 backdrop-blur-sm text-teal-400 text-[11px] font-semibold px-2 py-0.5 rounded border border-teal-500/30">${video.category}</span>` : ''}
+
+                        <!-- Duration Badge -->
+                        ${video.duration ? `<span class="absolute bottom-2 right-2 bg-black/85 text-white text-xs font-mono px-1.5 py-0.5 rounded">${video.duration}</span>` : ''}
+                    </div>
+
+                    <!-- Card Details -->
+                    <div class="p-3.5 flex flex-col flex-1 justify-between gap-2">
+                        <h2 class="text-base font-bold text-gray-100 group-hover:text-teal-400 transition-colors line-clamp-2 leading-snug">
+                            ${video.title}
+                        </h2>
+                        <div class="text-xs text-gray-400 flex flex-col gap-0.5 mt-1">
+                            <span class="font-medium text-gray-300">${video.author}</span>
+                            ${video.meta ? `<span class="text-gray-500">${video.meta}</span>` : ''}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- Search Listener ---
+        document.getElementById('search-input').addEventListener('input', renderVideos);
+
+        // --- Load home.txt ---
+        window.addEventListener('load', () => {
+            fetch('home.txt?t=' + Date.now())
+                .then(res => {
+                    if (!res.ok) throw new Error('home.txt not found');
+                    return res.text();
+                })
+                .then(text => {
+                    allVideos = parseHomeData(text);
+                    document.getElementById('status-msg').classList.add('hidden');
+                    renderCategories();
+                    renderVideos();
+                })
+                .catch(err => {
+                    const status = document.getElementById('status-msg');
+                    status.classList.remove('animate-pulse', 'text-teal-400');
+                    status.classList.add('text-red-400');
+                    status.innerText = 'home.txt ফাইলটি পাওয়া যায়নি বা লোড হতে সমস্যা হয়েছে!';
+                });
+        });
+    </script>
+</body>
+</html>
